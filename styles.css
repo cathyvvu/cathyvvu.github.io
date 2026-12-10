@@ -388,7 +388,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Fanned deck of project cards */
-.deck { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.75rem 2rem; overflow: hidden; }
+.deck { padding: 1.5rem 1.75rem 1.4rem; overflow: hidden; }
 .deck-side h2 { margin: .35rem 0 .25rem; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
 .deck-side .sub { margin-bottom: 1.1rem; }
 .deck-ctrl { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -400,11 +400,11 @@ button { font: inherit; color: inherit; }
 .shuffle svg { width: 15px; height: 15px; }
 .deck-side .dots { justify-content: flex-start; margin-top: 1rem; }
 .deck-side .hint { margin: 1.1rem 0 0; font-size: .8125rem; color: var(--muted); line-height: 1.5; }
-.hand-wrap { position: relative; height: 560px; }
-.hand { position: absolute; left: 50%; top: 90px; width: 340px; height: 440px; margin-left: -170px; }
+.hand-wrap { position: relative; height: 460px; }
+.hand { position: absolute; left: 50%; top: 10px; width: 340px; height: 430px; margin-left: -170px; }
 .pcard {
-  position: absolute; inset: 0; perspective: 1400px; cursor: pointer; transform-origin: 50% 110%;
-  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  position: absolute; inset: 0; perspective: 1400px; cursor: pointer; transform-origin: 50% 50%;
+  transition: transform .6s cubic-bezier(.4, .1, .2, 1), opacity .6s;
 }
 .pcard:focus-visible { outline: none; }
 .pcard:focus-visible .face { outline: 3px solid var(--link); outline-offset: 3px; }

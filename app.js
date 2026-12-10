@@ -267,31 +267,32 @@
   }
   function layoutDeck() {
     var hand = document.getElementById('hand'); if (!hand) return;
-    var phone = window.matchMedia('(max-width: 760px)').matches, n = D.order.length;
-    var gap = phone ? 24 : 60, ang = phone ? 4 : 4.5, lift = phone ? 26 : 60, si = D.order.indexOf(D.sel);
+    var n = D.order.length, si = D.order.indexOf(D.sel), wide = Math.min(330, hand.parentNode.clientWidth / 3.4);
     D.order.forEach(function (k, i) {
-      var el = hand.querySelector('[data-card="' + k + '"]'), on = k === D.sel, m = i - (n - 1) / 2;
-      // On phones the chosen card sits in the middle with the rest fanned behind it
-      if (phone) { m = i - si; if (m > n / 2) m -= n; if (m < -n / 2) m += n; }
-      el.style.transform = 'translateX(' + (m * gap) + 'px) rotate(' + (m * ang) + 'deg)' + (on ? ' translateY(-' + lift + 'px) scale(1.04)' : '');
-      el.style.zIndex = on ? 30 : (phone ? 20 - Math.abs(m) : 10 + i);
+      var el = hand.querySelector('[data-card="' + k + '"]'), on = k === D.sel, m = i - si;
+      if (m > n / 2) m -= n; if (m < -n / 2) m += n;
+      var a = Math.abs(m);
+      el.style.transform = 'translateX(' + (m * wide) + 'px) scale(' + (a === 0 ? 1 : a === 1 ? .84 : .7) + ')';
+      el.style.opacity = a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .25 : 0;
+      el.style.zIndex = 20 - a;
+      el.style.pointerEvents = a > 2 ? 'none' : '';
+      el.tabIndex = a === 0 ? 0 : -1;
       el.classList.toggle('on', on);
       el.classList.toggle('flipped', on && D.open);
       el.setAttribute('aria-pressed', String(on && D.open));
     });
-    var t = T(byKey(D.sel));
-    document.getElementById('deckName').textContent = t.name;
-    document.getElementById('deckRole').textContent = t.role + ' · ' + t.when;
     var dots = document.getElementById('deckDots');
     dots.innerHTML = PROJECTS.map(function (p) { return '<button data-pick="' + p.key + '" aria-label="' + esc(T(p).name) + '"' + (p.key === D.sel ? ' aria-current="true"' : '') + '></button>'; }).join('');
   }
+  // Turn to the next project every few seconds unless the visitor is hovering or reading
+  var deckHold = false;
+  setInterval(function () {
+    var v = document.getElementById('view-projects');
+    if (!v || v.hidden || deckHold || D.open || document.hidden || isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    step(1);
+  }, 3500);
   function pick(k, open) { D.sel = k; D.open = !!open; layoutDeck(); }
   function step(d) { var i = D.order.indexOf(D.sel), n = D.order.length; pick(D.order[(i + d + n) % n], false); }
-  function shuffleDeck() {
-    var o = D.order.slice();
-    for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = o[i]; o[i] = o[j]; o[j] = x; }
-    D.order = o; D.open = false; renderDeck();
-  }
 
   function setupHome() {
     if (!document.getElementById('view-about')) return;
@@ -310,7 +311,6 @@
       var dp = e.target.closest('[data-pick]'); if (dp) { pick(dp.dataset.pick, false); return; }
       if (e.target.closest('[data-deck-prev]')) step(-1);
       if (e.target.closest('[data-deck-next]')) step(1);
-      if (e.target.closest('[data-shuffle]')) shuffleDeck();
     });
     document.addEventListener('keydown', function (e) {
       var c = e.target.closest && e.target.closest('[data-card]');
@@ -322,6 +322,8 @@
       else if (e.key === 'Escape' && D.open) { D.open = false; layoutDeck(); }
     });
     window.addEventListener('resize', layoutDeck);
+    var stage = document.querySelector('.deck');
+    if (stage) { stage.addEventListener('mouseenter', function () { deckHold = true; }); stage.addEventListener('mouseleave', function () { deckHold = false; }); stage.addEventListener('focusin', function () { deckHold = true; }); stage.addEventListener('focusout', function () { deckHold = false; }); }
     var q = new URLSearchParams(location.search).get('p');
     showTab(location.hash === '#projects' || q ? 'projects' : 'about', false);
     if (q && byKey(q)) { if (isPhone()) setTimeout(function () { openSheet(q); }, 50); else pick(q, true); }
