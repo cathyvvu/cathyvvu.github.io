@@ -404,15 +404,16 @@ button { font: inherit; color: inherit; }
 .hand { position: absolute; left: 50%; top: 10px; width: 340px; height: 430px; margin-left: -170px; }
 .pcard {
   position: absolute; inset: 0; perspective: 1400px; cursor: pointer; transform-origin: 50% 50%;
-  transition: transform .6s cubic-bezier(.4, .1, .2, 1), opacity .6s;
+  transition: transform .6s cubic-bezier(.4, .1, .2, 1);
 }
 .pcard:focus-visible { outline: none; }
 .pcard:focus-visible .face { outline: 3px solid var(--link); outline-offset: 3px; }
-.pinner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.pinner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .pcard.flipped .pinner { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; overflow: hidden;
-  box-shadow: 0 8px 20px rgba(11, 31, 77, .10); transition: box-shadow .3s;
+  box-shadow: 0 8px 20px rgba(11, 31, 77, .10); opacity: var(--fade, 1); transition: box-shadow .3s, opacity .6s;
+  transform: rotateY(0deg) translateZ(1px);
 }
 .pcard.on .face { box-shadow: 0 26px 50px rgba(11, 31, 77, .2); }
 .front { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
@@ -425,8 +426,8 @@ button { font: inherit; color: inherit; }
 .fbody .desc { margin: 0; font-size: .875rem; color: var(--body); line-height: 1.5; }
 .flip-hint { margin-top: auto; font-size: .8rem; font-weight: 600; color: var(--link); }
 .back {
-  transform: rotateY(180deg); background: var(--bg); color: var(--tile-ink); padding: 1.35rem 1.5rem; display: flex; flex-direction: column;
-  gap: .55rem; overflow-y: auto;
+  transform: rotateY(180deg) translateZ(1px); background: var(--bg); color: var(--tile-ink); padding: 1.35rem 1.5rem; display: flex; flex-direction: column;
+  gap: .55rem;
 }
 .back-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .back .meta { font-size: .75rem; font-weight: 600; color: var(--pk); }
@@ -451,3 +452,4 @@ button { font: inherit; color: inherit; }
 /* Deck on wider screens, simple list with a pop-up on phones */
 @media (min-width: 761px) { #grid { display: none; } }
 @media (max-width: 760px) { .deck { display: none; } }
+.foot[hidden] { display: none; }

@@ -273,7 +273,8 @@
       if (m > n / 2) m -= n; if (m < -n / 2) m += n;
       var a = Math.abs(m);
       el.style.transform = 'translateX(' + (m * wide) + 'px) scale(' + (a === 0 ? 1 : a === 1 ? .84 : .7) + ')';
-      el.style.opacity = a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .25 : 0;
+      // Fade the faces, not the card, so the 3D flip is not flattened
+      el.style.setProperty('--fade', a === 0 ? 1 : a === 1 ? .55 : a === 2 ? .25 : 0);
       el.style.zIndex = 20 - a;
       el.style.pointerEvents = a > 2 ? 'none' : '';
       el.tabIndex = a === 0 ? 0 : -1;
