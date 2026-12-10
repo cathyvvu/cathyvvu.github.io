@@ -1,281 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cathy Vu | Healthcare Analytics</title>
-<meta name="description" content="Cathy Vu, Master of Management in Analytics candidate at McGill University, focused on improving access to healthcare through data.">
-<style>
-  :root {
-    --navy: #0b1f4d;
-    --ink: #1f2937;
-    --muted: #6b7280;
-    --link: #0a78b5;
-    --line: #e5e7eb;
-    --page: #f6f9fd;
-    --card: #ffffff;
-    --soft: #f4f4f4;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--page);
-    color: var(--ink);
-    line-height: 1.6;
-    font-size: 15px;
-    padding: 32px 16px 64px;
-  }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-
-  .shell {
-    max-width: 1100px; margin: 0 auto;
-    background: var(--card);
-    border-radius: 14px;
-    box-shadow: 0 2px 14px rgba(15, 30, 70, 0.06);
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 40px;
-  }
-
-  /* Sidebar */
-  .side { position: sticky; top: 32px; align-self: start; }
-  .avatar {
-    width: 130px; height: 130px; border-radius: 50%;
-    object-fit: cover; display: block;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    background: var(--soft);
-  }
-  .side h1 { color: var(--navy); font-size: 27px; font-weight: 700; margin: 18px 0 6px; }
-  .tagline { color: var(--muted); font-size: 14px; }
-  .side-links { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-  .side-links a.plain { color: var(--ink); }
-  .side-meta { margin-top: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
-
-  /* Tabs */
-  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
-  .tab {
-    font: inherit; font-size: 14.5px; font-weight: 500;
-    padding: 7px 20px; border-radius: 4px;
-    border: 1px solid #cfd4dc; background: #fff; color: var(--ink);
-    cursor: pointer;
-  }
-  .tab.active { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-
-  /* Boxes */
-  .box {
-    border: 1px solid var(--line); border-radius: 4px;
-    padding: 20px 22px; margin-bottom: 14px; background: #fff;
-  }
-  .box p + p { margin-top: 10px; }
-  h2 { font-size: 19px; font-weight: 600; color: var(--ink); margin: 26px 0 14px; }
-
-  .role-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .role-head h3 { font-size: 16px; font-weight: 600; }
-  .dates { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
-  .org { color: var(--link); font-size: 14.5px; margin: 2px 0 8px; }
-  .box ul { padding-left: 20px; }
-  .box li { margin-bottom: 4px; }
-
-  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .skills-grid h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-  .skills-grid ul { list-style: none; padding: 0; }
-
-  /* Projects */
-  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .proj { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
-  .proj-img {
-    height: 100px; background: var(--soft);
-    display: flex; align-items: center; justify-content: center;
-    color: #8a8f98; font-size: 13px; text-align: center; padding: 0 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .proj-img img { width: 100%; height: 100%; object-fit: cover; }
-  .proj-body { padding: 14px 14px 16px; display: flex; flex-direction: column; flex-grow: 1; }
-  .proj-body h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-  .proj-meta { color: var(--muted); font-size: 12.5px; margin: 4px 0 8px; }
-  .proj-body p { font-size: 13.5px; flex-grow: 1; }
-  .proj-body p.proj-meta { flex-grow: 0; font-size: 12.5px; }
-  .badge { align-self: flex-start; font-size: 11.5px; font-weight: 600; color: var(--navy); background: #e8edf7; border-radius: 3px; padding: 2px 8px; margin-bottom: 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  .chip { font-size: 11.5px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 7px; color: var(--muted); }
-  .proj-link { margin-top: 10px; font-size: 13.5px; font-weight: 500; }
-
-  @media (max-width: 900px) {
-    .shell { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; }
-    .side { position: static; }
-    .proj-grid { grid-template-columns: 1fr 1fr; }
-    .skills-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .proj-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cathy Vu · Healthcare Analytics</title>
+<meta name="description" content="Cathy Vu is a McGill Master of Management in Analytics student building the skills to make healthcare more accessible through data.">
+<meta property="og:title" content="Cathy Vu · Healthcare Analytics">
+<meta property="og:description" content="Cathy Vu is a McGill Master of Management in Analytics student building the skills to make healthcare more accessible through data.">
+<meta property="og:image" content="https://cathyvvu.github.io/profile.jpeg">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
 </head>
 <body>
-
-<div class="shell">
-
-  <aside class="side">
-    <img class="avatar" src="profile.jpg" alt="Photo of Cathy Vu">
-    <h1>Cathy Vu</h1>
-    <p class="tagline">Healthcare Analytics · Python · SQL · Power BI</p>
-    <div class="side-links">
-      <a href="https://www.linkedin.com/in/cathyvvu/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="plain" href="https://github.com/cathyvvu" target="_blank" rel="noopener">GitHub</a>
+<div class="wrap">
+<header class="top">
+  <p class="brand"><a href="index.html#about">CATHY VU<span>.</span></a></p>
+  <div class="top-right">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="about" aria-selected="true" data-i18n="about">About Me</button><button class="tab" role="tab" data-tab="projects" aria-selected="false" data-i18n="projects">Projects</button></div>
+    <div class="icons">
+      <button class="icon-btn" id="themeBtn" data-i18n-label="themeBtn" aria-label="Switch light or dark mode">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M5 5l1.4 1.4M17.6 17.6 19 19M3 12h2M19 12h2M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button class="icon-btn" id="a11yBtn" data-i18n-label="a11y" aria-label="Accessibility" aria-expanded="false" aria-controls="menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4M9 21l3-7 3 7"/></svg>
+      </button>
     </div>
-  </aside>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <div class="menu-head"><p data-i18n="a11y">Accessibility</p><button class="link-btn" data-reset data-i18n="reset">Reset</button></div>
+    <p class="menu-label" data-i18n="size">Text size</p>
+    <div class="zoom"><button data-zoom="-1" data-i18n-label="smaller" aria-label="Smaller text">−</button><output aria-live="polite">100%</output><button data-zoom="1" data-i18n-label="bigger" aria-label="Bigger text">+</button></div>
+    <button class="switch-row" role="switch" aria-checked="false" data-set="dark"><span class="lbl"><span class="ico" aria-hidden="true">☾</span><span data-i18n="dark">Dark mode</span></span><span class="track"></span></button>
+    <button class="switch-row" role="switch" aria-checked="false" data-set="bw"><span class="lbl"><span class="ico" aria-hidden="true">◐</span><span data-i18n="bw">Black and white</span></span><span class="track"></span></button>
+    <p class="menu-label" data-i18n="font">Font</p>
+    <div class="seg"><button data-font-opt="inter" aria-pressed="true" style="font-family:Inter,sans-serif">Inter</button><button data-font-opt="verdana" aria-pressed="false" style="font-family:Verdana,sans-serif">Verdana</button><button data-font-opt="lexend" aria-pressed="false" style="font-family:Lexend,sans-serif">Easy read</button></div>
+    <p class="menu-label" data-i18n="lang">Language</p>
+    <div class="seg"><button data-lang-opt="en" aria-pressed="true">English</button><button data-lang-opt="fr" aria-pressed="false" lang="fr">Français</button></div>
+  </div>
+</header>
 
-  <main>
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="about" role="tab">About Me</button>
-      <button class="tab" data-tab="projects" role="tab">Projects</button>
-    </div>
-
-    <!-- ABOUT ME -->
-    <section id="about" class="panel active">
-      <div class="box">
-        <p>My experience in healthcare has centred on improving access to care, and I am now developing the analytical skills to support that work on a broader scale.</p>
-        <p>I am currently completing a Master of Management in Analytics at McGill University in Montreal, after earning my Bachelor of Health Sciences from Carleton University in Ottawa in 2023. Before McGill, I spent three years at the Children's Hospital of Eastern Ontario (CHEO), supporting patients and families in outpatient care and the Emergency Department.</p>
-        <p>Sharing my work through academic projects and real-world business problems.</p>
-      </div>
-
-      <h2>Experience</h2>
-
-      <div class="box">
-        <div class="role-head"><h3>Patient Service Clerk</h3><span class="dates">October 2023 – June 2026</span></div>
-        <p class="org">Children's Hospital of Eastern Ontario (CHEO)</p>
-        <ul>
-          <li>Initiated the clinic's first Gender Diversity clerk role, managing 500+ patient appointments in collaboration with clinicians</li>
-          <li>Reorganized referral and follow-up scheduling lists, reducing wait times by 50% for youth seeking gender-affirming care</li>
-          <li>Co-authored a manuscript with the clinical team, submitted for journal review, on gaps in gender-affirming care across Canadian post-secondary institutions</li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <div class="role-head"><h3>Emergency Department Research Assistant</h3><span class="dates">May 2023 – December 2024</span></div>
-        <p class="org">Children's Hospital of Eastern Ontario (CHEO)</p>
-        <ul>
-          <li>Screened 200+ ED patients across five clinical studies, increasing study enrollment by 30%</li>
-          <li>Introduced clinical studies to families and obtained informed consent</li>
-          <li>Coordinated intake and documentation for 50+ participants</li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <div class="role-head"><h3>Undergraduate Capstone Student</h3><span class="dates">August 2022 – April 2023</span></div>
-        <p class="org">Canadian National Institute for the Blind (CNIB)</p>
-        <ul>
-          <li>Led a capstone project on allied healthcare use among Canadians with sensory disabilities</li>
-          <li>Developed the research proposal and accessible recruitment materials, presented at two research symposiums, and earned approval for Canada-wide data collection</li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <div class="role-head"><h3>Co-President</h3><span class="dates">May 2022 – April 2023</span></div>
-        <p class="org">Carleton University Pre-Dental Society</p>
-        <ul>
-          <li>Led a 10-member executive team delivering five events, growing student participation by 40% and partnerships with dental professionals by 50%</li>
-        </ul>
-      </div>
-
-      <h2>Education</h2>
-
-      <div class="box">
-        <div class="role-head"><h3>Master of Management in Analytics</h3><span class="dates">July 2026 – Present</span></div>
-        <p class="org">McGill University, Desautels Faculty of Management</p>
-        <ul><li>Merit-Based Entrance Scholarship ($10,000)</li></ul>
-      </div>
-
-      <div class="box">
-        <div class="role-head"><h3>Bachelor of Health Sciences, Biomedical Sciences (Minor in Biology)</h3><span class="dates">September 2019 – June 2023</span></div>
-        <p class="org">Carleton University</p>
-        <ul><li>GPA 3.85/4.00 · Dean's Honour List · Carleton Academic Scholarship · Laurel Society Scholarship</li></ul>
-      </div>
-
-      <h2>Skills &amp; Certifications</h2>
-
-      <div class="box">
-        <div class="skills-grid">
-          <div>
-            <h3>Tools</h3>
-            <ul><li>Python, SQL, R, SAS, SPSS</li><li>Power BI, Microsoft Office</li><li>Databricks, Spark, Kafka</li><li>Azure, Git</li></ul>
-          </div>
-          <div>
-            <h3>Methods</h3>
-            <ul><li>Machine learning</li><li>Linear &amp; logistic regression</li><li>Hypothesis testing</li><li>Statistical inference</li></ul>
-          </div>
-          <div>
-            <h3>Certifications</h3>
-            <ul><li>Databricks Fundamentals</li><li>Anthropic: Claude API, MCP, Agent Skills</li><li>DataCamp: Intermediate Python</li><li>Project Management Foundations</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="panel">
-      <div class="proj-grid">
-
-        <div class="proj">
-          <div class="proj-img">Maples Group Capstone</div>
-          <div class="proj-body">
-            <h3>AI-Driven KYC Risk Prioritization</h3>
-            <p class="proj-meta">Co-Lead &amp; UI Designer · Sept 2026 – Present</p>
-            <p>Co-leading a four-person team building an AI pipeline (OCR, LLMs and an agentic workflow) that scores investor risk and prioritizes KYC reviews. Designing the Power BI review dashboard and leading client presentations.</p>
-            <div class="chips"><span class="chip">Power BI</span><span class="chip">LLMs</span><span class="chip">Client Work</span></div>
-          </div>
-        </div>
-
-        <div class="proj">
-          <div class="proj-img">QLoop · Scope-AI-Thon</div>
-          <div class="proj-body">
-            <span class="badge">$2,000 Innovation Award</span>
-            <h3>QLoop: AI Vitals Station for ED Waiting Rooms</h3>
-            <p class="proj-meta">Clinical Lead · Nov 2026</p>
-            <p>Co-designed a self-service vitals station for emergency department waiting rooms that helps nurses identify patients whose condition is worsening while they wait.</p>
-            <div class="chips"><span class="chip">Healthcare AI</span><span class="chip">Clinical Workflows</span></div>
-          </div>
-        </div>
-
-        <div class="proj">
-          <div class="proj-img">Spark Check · MLOps</div>
-          <div class="proj-body">
-            <h3>Student Depression Prediction &amp; Spark Check</h3>
-            <p class="proj-meta">Data Pipeline Owner · Sept 2026 – Present</p>
-            <p>Machine learning pipeline on the Dartmouth StudentLife dataset predicting end-of-term depression, now being deployed as an app by a seven-person MLOps team.</p>
-            <div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">MLOps</span></div>
-            <a class="proj-link" href="https://github.com/mariabssadh1-droid/student-burnout-analysis" target="_blank" rel="noopener">View repository →</a>
-          </div>
-        </div>
-
-        <div class="proj">
-          <div class="proj-img">Kafka → Databricks</div>
-          <div class="proj-body">
-            <h3>Healthcare Access Event Streaming</h3>
-            <p class="proj-meta">Individual Project · Nov 2026</p>
-            <p>Streamed simulated healthcare-access events through Kafka (Confluent Cloud), using a custom Avro schema, into Spark on Databricks for batch and streaming analysis.</p>
-            <div class="chips"><span class="chip">Kafka</span><span class="chip">Spark</span><span class="chip">Databricks</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </main>
+<div class="tabs-slot"><div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="about" aria-selected="true" data-i18n="about">About Me</button><button class="tab" role="tab" data-tab="projects" aria-selected="false" data-i18n="projects">Projects</button></div></div>
+<main>
+<section id="view-about" class="view" aria-labelledby="hi">
+<div class="bento">
+<div class="col">
+<div class="tile profile" style="animation-delay:.02s"><span class="avatar"><img src="profile.jpeg" alt="Photo of Cathy Vu" width="84" height="84"></span><div><h1>Cathy Vu</h1><p class="sub" data-i18n="sub">Healthcare Analytics · McGill MMA · Montreal</p><span class="status"><i></i><span data-i18n="open">Open to Summer 2027 internships</span></span></div></div>
+<div class="tile bio" style="animation-delay:.08s"><p class="hi" id="hi" data-i18n="hi">Hi, I’m Cathy.</p><p data-i18n="bio"></p><p class="follow"><span data-i18n="follow"></span> <span aria-hidden="true">✦</span></p></div>
+<div class="tile" style="animation-delay:.2s"><h2 class="label" data-i18n="toolkit">Toolkit</h2><ul class="chips" id="tools"></ul></div>
+<div class="tile grow" style="animation-delay:.24s"><h2 class="label" data-i18n="interests">Research &amp; project interests</h2><ul class="chips" id="interests"></ul></div>
 </div>
-
-<script>
-  document.querySelectorAll('.tab').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('active'); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-</script>
+<div class="col">
+<div class="tile tl-tile" style="animation-delay:.28s"><h2 class="h2" data-i18n="exp">Experience and Education</h2><ol class="timeline" id="timeline"></ol></div>
+<div class="tile" id="hl" style="animation-delay:.36s"><div class="carousel-head"><h2 class="h2" data-i18n="hl"></h2><span class="carousel-ctrl"><button class="nav" data-prev data-i18n-label="prev" aria-label="Previous projects">←</button><button class="nav" data-next data-i18n-label="next" aria-label="Next projects">→</button><button class="see-all" data-see-all data-i18n="seeAll">See all</button></span></div>
+<div class="viewport"><div class="strip"></div></div><div class="dots"></div></div>
+</div>
+</div>
+</section>
+<section id="view-projects" class="view" hidden aria-label="Projects">
+<div class="tile strip-profile"><div class="who"><span class="avatar"><img src="profile.jpeg" alt="Photo of Cathy Vu" width="84" height="84"></span><div><h2>Cathy Vu</h2><p class="sub" data-i18n="sub"></p><span class="status"><i></i><span data-i18n="open">Open to Summer 2027 internships</span></span></div></div><div class="pills"><a class="pl li" href="https://www.linkedin.com/in/cathyvvu/" target="_blank" rel="noopener"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>LinkedIn</a><a class="pl gh" href="https://github.com/cathyvvu" target="_blank" rel="noopener"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>GitHub</a><a class="pl em" href="mailto:cathy.vu2@mail.mcgill.ca"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span data-i18n="email">Email</span></a></div></div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+<footer class="foot" id="foot"><div><p class="t" data-i18n="connect">Let’s connect</p><p class="s" data-i18n="connectSub"></p></div><div class="pills"><a class="pl li" href="https://www.linkedin.com/in/cathyvvu/" target="_blank" rel="noopener"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>LinkedIn</a><a class="pl gh" href="https://github.com/cathyvvu" target="_blank" rel="noopener"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>GitHub</a><a class="pl em" href="mailto:cathy.vu2@mail.mcgill.ca"><span class="pi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span data-i18n="email">Email</span></a></div></footer>
+</div>
+<div class="dim" id="dim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
 </body>
 </html>

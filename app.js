@@ -1,0 +1,285 @@
+// Cathy Vu portfolio, shared script for every page
+(function () {
+  'use strict';
+
+  // Icon paths (Lucide style, 24 by 24)
+  var ICON = {
+    heart: 'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z',
+    doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 15l2 2 4-4',
+    brain: 'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4 M17.599 6.5a3 3 0 0 0 .399-1.375 M6.003 5.125A3 3 0 0 0 6.401 6.5 M3.477 10.896a4 4 0 0 1 .585-.396 M19.938 10.5a4 4 0 0 1 .585.396 M6 18a4 4 0 0 1-1.967-.516 M19.967 17.484A4 4 0 0 1 18 18',
+    pill: 'm10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z m8.5 8.5 7 7',
+    chat: 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z M8 12h8',
+    pulse: 'M22 12h-4l-3 9L9 3l-3 9H2',
+    cap: 'M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 3 9 3 12 0v-5',
+    eye: 'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+    book: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
+    warn: 'M12 9v4 M12 17h.01 M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
+    spark: 'M12 2v4 M12 18v4 M4.9 4.9l2.8 2.8 M16.3 16.3l2.8 2.8 M2 12h4 M18 12h4 M4.9 19.1l2.8-2.8 M16.3 7.7l2.8-2.8',
+    user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+    star: 'm12 2 3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z'
+  };
+  function svg(name, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICON[name] + '"/></svg>';
+  }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  // Projects, in display order
+  var PROJECTS = [
+    { key: 'qloop', icon: 'heart', page: 'qloop.html', tools: { en: ['Healthcare AI', 'Clinical workflows', 'Quebec privacy law'], fr: ['IA en santé', 'Flux de travail cliniques', 'Loi québécoise sur la vie privée'] },
+      en: { name: 'QLoop · ED Vitals Station', short: 'QLoop', badge: 'Award winner', role: 'Clinical Lead', when: 'Nov 2026 – Present', desc: 'Self-service vitals station for ED waiting rooms. $200 Innovation Award, now coding the prototype.', long: 'An AI-powered self-service vitals station placed beside the bench in emergency department waiting rooms, helping nurses spot patients whose condition is worsening while they wait. Built for the Scope-AI-Thon on acute deterioration, QLoop won the $200 Innovation Award and advanced to the next stage, where our team is now coding the prototype.', cta: 'Read the case study' },
+      fr: { name: 'QLoop · Poste de signes vitaux aux urgences', short: 'QLoop', badge: 'Projet primé', role: 'Responsable clinique', when: 'nov. 2026 – aujourd’hui', desc: 'Poste libre-service de signes vitaux pour les salles d’attente des urgences. Prix de l’innovation de 200 $, prototype en cours de développement.', long: 'Un poste libre-service de prise de signes vitaux alimenté par l’IA, installé près des bancs des salles d’attente des urgences, qui aide le personnel infirmier à repérer les patients dont l’état se détériore pendant l’attente. Conçu pour le Scope-AI-Thon sur la détérioration aiguë, QLoop a remporté le prix de l’innovation de 200 $ et est passé à l’étape suivante, où notre équipe code maintenant le prototype.', cta: 'Lire l’étude de cas' } },
+    { key: 'kyc', icon: 'doc', tools: { en: ['Power BI', 'LLMs', 'OCR', 'Client work'], fr: ['Power BI', 'LLM', 'OCR', 'Travail client'] },
+      en: { name: 'Maples KYC Capstone', short: 'Maples KYC Capstone', badge: 'Capstone', role: 'Co-Lead & UI Designer', when: 'Sept 2026 – Present', desc: 'AI pipeline for KYC documents with a Power BI dashboard.', long: 'Capstone with Maples Group building an OCR, LLM and agentic pipeline that extracts KYC documents for compliance teams. I co-lead the team, design the Power BI review dashboard and lead client presentations and usability testing.' },
+      fr: { name: 'Projet de synthèse KYC avec Maples', short: 'Projet de synthèse KYC', badge: 'Projet de synthèse', role: 'Co-responsable et designer UI', when: 'sept. 2026 – aujourd’hui', desc: 'Pipeline d’IA pour les documents KYC avec un tableau de bord Power BI.', long: 'Projet de synthèse avec Maples Group, qui consiste à bâtir un pipeline d’OCR, de LLM et d’agents pour extraire les documents KYC destinés aux équipes de conformité. Je codirige l’équipe, je conçois le tableau de bord de révision Power BI et je mène les présentations au client et les tests d’utilisabilité.' } },
+    { key: 'spark', icon: 'brain', link: 'https://github.com/mariabssadh1-droid/student-burnout-analysis', tools: { en: ['Python', 'ML', 'MLOps'], fr: ['Python', 'Apprentissage automatique', 'MLOps'] },
+      en: { name: 'Spark Check', short: 'Spark Check', badge: 'Mental health', role: 'Data Pipeline Owner', when: 'Sept 2026 – Present', desc: 'Predicting student depression from start-of-term surveys.', long: 'A machine learning pipeline on the Dartmouth StudentLife dataset that predicts end-of-term depression from start-of-term surveys, now being turned into an app by a seven-person MLOps team. I own the data pipeline.', cta: 'View repository' },
+      fr: { name: 'Spark Check', short: 'Spark Check', badge: 'Santé mentale', role: 'Responsable du pipeline de données', when: 'sept. 2026 – aujourd’hui', desc: 'Prédire la dépression étudiante à partir de sondages de début de session.', long: 'Un pipeline d’apprentissage automatique basé sur le jeu de données StudentLife de Dartmouth, qui prédit la dépression en fin de session à partir de sondages remplis en début de session. Une équipe MLOps de sept personnes le transforme maintenant en application. Je suis responsable du pipeline de données.', cta: 'Voir le dépôt' } },
+    { key: 'medlens', icon: 'pill', tools: { en: ['Deep learning', 'Computer vision', 'Patient access'], fr: ['Apprentissage profond', 'Vision par ordinateur', 'Accès des patients'] },
+      en: { name: 'MedLens', short: 'MedLens', badge: 'Newest', role: 'Individual Project', when: 'Nov 2026 – Present', desc: 'Identifies medications from a phone photo.', long: 'An at-home medication assistant. Patients take a photo of a pill, and an image recognition model identifies it and explains it in clear, accessible language.' },
+      fr: { name: 'MedLens', short: 'MedLens', badge: 'Le plus récent', role: 'Projet individuel', when: 'nov. 2026 – aujourd’hui', desc: 'Identifie les médicaments à partir d’une photo prise avec un téléphone.', long: 'Un assistant de médication à domicile. Le patient photographie un comprimé, puis un modèle de reconnaissance d’images l’identifie et l’explique dans un langage clair et accessible.' } },
+    { key: 'nobully', icon: 'chat', tools: { en: ['NLP', 'Python', 'Text analytics'], fr: ['TALN', 'Python', 'Analyse de texte'] },
+      en: { name: 'NoBully', short: 'NoBully', badge: 'NLP', role: 'Data Analyst', when: 'Nov 2026', desc: 'NLP model that flags cyberbullying in online posts.', long: 'A text analytics tool that estimates how likely an online post is to be cyberbullying. I built the model classifying bullying type, compared text representations and led the error analysis.' },
+      fr: { name: 'NoBully', short: 'NoBully', badge: 'TALN', role: 'Analyste de données', when: 'nov. 2026', desc: 'Modèle de TALN qui signale la cyberintimidation dans les publications en ligne.', long: 'Un outil d’analyse de texte qui estime la probabilité qu’une publication en ligne relève de la cyberintimidation. J’ai construit le modèle qui classe le type d’intimidation, comparé différentes représentations du texte et dirigé l’analyse des erreurs.' } },
+    { key: 'stream', icon: 'pulse', tools: { en: ['Kafka', 'Spark', 'Databricks'], fr: ['Kafka', 'Spark', 'Databricks'] },
+      en: { name: 'Healthcare Access Streaming', short: 'Access Streaming', badge: 'Data engineering', role: 'Individual Project', when: 'Nov 2026', desc: 'Simulated healthcare-access events streamed from Kafka into Spark on Databricks.', long: 'Simulated walk-in clinic availability events streamed through Kafka on Confluent Cloud with a custom Avro schema, then processed in Spark on Databricks for batch and streaming analysis.' },
+      fr: { name: 'Flux de données sur l’accès aux soins', short: 'Flux d’accès aux soins', badge: 'Ingénierie des données', role: 'Projet individuel', when: 'nov. 2026', desc: 'Événements simulés d’accès aux soins transmis de Kafka vers Spark sur Databricks.', long: 'Des événements simulés sur la disponibilité des cliniques sans rendez-vous, transmis en continu par Kafka sur Confluent Cloud avec un schéma Avro personnalisé, puis traités dans Spark sur Databricks pour une analyse par lots et en continu.' } }
+  ];
+  var FEATURED = ['qloop', 'kyc', 'medlens', 'spark', 'nobully', 'stream'];
+
+  var STEPS = [
+    { icon: 'cap', now: true, when: { en: 'Now', fr: 'Aujourd’hui' }, en: ['McGill University · MMA', 'Master of Management in Analytics'], fr: ['Université McGill · MMA', 'Maîtrise en gestion de l’analytique'] },
+    { icon: 'heart', when: '2023 – 2026', en: ['CHEO, Gender Diversity Clinic', 'Patient Service Clerk'], fr: ['CHEO, Clinique de diversité de genre', 'Commis aux services aux patients'] },
+    { icon: 'pulse', when: '2023 – 2024', en: ['CHEO, Emergency Department', 'Research Assistant'], fr: ['CHEO, Service des urgences', 'Assistante de recherche'] },
+    { icon: 'eye', when: '2022 – 2023', en: ['CNIB, Undergraduate Capstone Project', 'Investigating Allied Healthcare Use Among Canadians with Sensory Disabilities'], fr: ['INCA, Projet de fin d’études', 'Utilisation des soins paramédicaux chez les Canadiens ayant une déficience sensorielle'] },
+    { icon: 'book', when: '2019 – 2023', en: ['Carleton University · BHSc', 'Bachelor of Health Sciences'], fr: ['Université Carleton · BHSc', 'Baccalauréat en sciences de la santé'] }
+  ];
+  var TOOLS = ['Python', 'SQL', 'R', 'Power BI', 'Databricks', 'Spark', 'Azure', 'Git'];
+  var INTERESTS = {
+    en: ['Healthcare accessibility', 'Public health & health equity', 'Wait times & patient flow', 'Gender-affirming care', 'Student mental health', 'AI tools for patients'],
+    fr: ['Accessibilité des soins', 'Santé publique et équité en santé', 'Temps d’attente et flux des patients', 'Soins d’affirmation de genre', 'Santé mentale étudiante', 'Outils d’IA pour les patients']
+  };
+
+  // Words that appear in the page itself, keyed by data-i18n
+  var TXT = {
+    en: {
+      about: 'About Me', projects: 'Projects', sub: 'Healthcare Analytics · McGill MMA · Montreal', open: 'Open to Summer 2027 internships',
+      hi: 'Hi, I’m Cathy.', bio: 'I’m completing my Master of Management in Analytics at McGill, building the skills to make healthcare more accessible through data. My path started in Health Sciences at Carleton University with my undergrad capstone project with CNIB on healthcare accessibility, then led to CHEO’s Emergency Department and Gender Diversity Clinic, where I saw how data reveals barriers in care.',
+      follow: 'Follow along my journey through analytics, AI, and health!', toolkit: 'Toolkit', interests: 'Research & project interests',
+      exp: 'Experience and Education', hl: 'Highlighted projects', seeAll: 'See all', openTile: 'Open →', connect: 'Let’s connect',
+      connectSub: 'Open to coffee chats, collaborations, and Summer 2027 internships.', email: 'Email', a11y: 'Accessibility', reset: 'Reset',
+      dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read',
+      themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
+      back: '← Back to projects', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
+      q_tag: 'Keeping every waiting patient in the loop.', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
+      q_status: 'Coding the prototype', q_cta: 'See all projects',
+      q_s1: 'The problem', q_t1: 'After triage, ED patients can wait a long time between reassessments, so a patient who is getting worse can go unnoticed.',
+      q_s2: 'Our solution', q_t2: 'A self-service vitals station beside the waiting-room bench. Patients check their vitals while they wait, and AI flags worrying changes to the triage nurse.',
+      q_s3: 'My role', q_t3: 'I used my CHEO Emergency Department experience to shape the clinical workflow, target patients (CTAS 3 to 5) and privacy under Quebec law.',
+      q_s4: 'Outcome', q_t4: 'Won the $200 Innovation Award and advanced to the next stage, where we are now coding the prototype.',
+      q_skills: 'Healthcare AI|Clinical workflows|Triage (CTAS)|Quebec privacy law|Cost analysis'
+    },
+    fr: {
+      about: 'À propos', projects: 'Projets', sub: 'Analytique de la santé · MMA McGill · Montréal', open: 'Disponible pour un stage à l’été 2027',
+      hi: 'Bonjour, je suis Cathy.', bio: 'Je termine ma maîtrise en gestion de l’analytique à McGill, où je développe les compétences pour rendre les soins de santé plus accessibles grâce aux données. Mon parcours a commencé en sciences de la santé à l’Université Carleton, avec mon projet de fin d’études avec INCA sur l’accessibilité des soins, puis m’a menée au service des urgences et à la clinique de diversité de genre du CHEO, où j’ai vu comment les données révèlent les obstacles aux soins.',
+      follow: 'Suivez mon parcours entre analytique, IA et santé !', toolkit: 'Boîte à outils', interests: 'Intérêts de recherche et de projets',
+      exp: 'Expérience et formation', hl: 'Projets en vedette', seeAll: 'Tout voir', openTile: 'Ouvrir →', connect: 'Restons en contact',
+      connectSub: 'Ouverte aux cafés-rencontres, aux collaborations et aux stages de l’été 2027.', email: 'Courriel', a11y: 'Accessibilité', reset: 'Réinitialiser',
+      dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile',
+      themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
+      back: '← Retour aux projets', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
+      q_tag: 'Pour que chaque patient en attente reste suivi.', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
+      q_status: 'Prototype en développement', q_cta: 'Voir tous les projets',
+      q_s1: 'Le problème', q_t1: 'Après le triage, les patients des urgences peuvent attendre longtemps entre deux réévaluations, si bien qu’un patient dont l’état s’aggrave peut passer inaperçu.',
+      q_s2: 'Notre solution', q_t2: 'Un poste libre-service de signes vitaux près des bancs de la salle d’attente. Les patients prennent leurs signes vitaux pendant l’attente, et l’IA signale les changements inquiétants à l’infirmière au triage.',
+      q_s3: 'Mon rôle', q_t3: 'Je me suis appuyée sur mon expérience au service des urgences du CHEO pour définir le flux clinique, les patients ciblés (ÉTG 3 à 5) et la protection de la vie privée selon la loi québécoise.',
+      q_s4: 'Résultat', q_t4: 'Nous avons remporté le prix de l’innovation de 200 $ et sommes passés à l’étape suivante, où nous codons maintenant le prototype.',
+      q_skills: 'IA en santé|Flux de travail cliniques|Triage (ÉTG)|Loi québécoise sur la vie privée|Analyse des coûts'
+    }
+  };
+
+  // Saved settings (kept in this browser only)
+  var DEF = { theme: null, bw: false, zoom: 100, font: 'inter', lang: 'en' };
+  var S = Object.assign({}, DEF);
+  try { Object.assign(S, JSON.parse(localStorage.getItem('cv-settings') || '{}')); } catch (e) { /* Storage blocked, keep defaults */ }
+  if (!S.theme) S.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  function save() { try { localStorage.setItem('cv-settings', JSON.stringify(S)); } catch (e) { /* Ignore */ } }
+  var ZOOMS = [90, 100, 110, 125, 140];
+
+  var root = document.documentElement;
+  function L() { return TXT[S.lang]; }
+  function T(p) { return p[S.lang]; }
+
+  function applySettings() {
+    root.setAttribute('data-theme', S.theme);
+    root.setAttribute('data-font', S.font);
+    root.classList.toggle('bw', S.bw);
+    root.style.fontSize = S.zoom + '%';
+    root.lang = S.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = L()[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var t = L()[el.dataset.i18nLabel]; el.setAttribute('aria-label', t); el.title = t;
+    });
+    var m = document.getElementById('menu');
+    if (m) {
+      m.querySelector('[data-set="dark"]').setAttribute('aria-checked', String(S.theme === 'dark'));
+      m.querySelector('[data-set="bw"]').setAttribute('aria-checked', String(S.bw));
+      m.querySelectorAll('[data-font-opt]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fontOpt === S.font)); });
+      m.querySelectorAll('[data-lang-opt]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.langOpt === S.lang)); });
+      m.querySelector('output').textContent = S.zoom + '%';
+      m.querySelector('[data-zoom="-1"]').disabled = S.zoom === ZOOMS[0];
+      m.querySelector('[data-zoom="1"]').disabled = S.zoom === ZOOMS[ZOOMS.length - 1];
+      var easy = m.querySelector('[data-font-opt="lexend"]'); if (easy) easy.textContent = L().easy;
+    }
+    renderAll();
+  }
+
+  // Header controls
+  function setupHeader() {
+    var themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) themeBtn.addEventListener('click', function () { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applySettings(); });
+    var a11y = document.getElementById('a11yBtn'), menu = document.getElementById('menu');
+    if (!a11y || !menu) return;
+    function setOpen(o) { menu.hidden = !o; a11y.setAttribute('aria-expanded', String(o)); }
+    a11y.addEventListener('click', function (e) { e.stopPropagation(); setOpen(menu.hidden); });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); a11y.focus(); } });
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.set === 'dark') S.theme = S.theme === 'dark' ? 'light' : 'dark';
+      if (b.dataset.set === 'bw') S.bw = !S.bw;
+      if (b.dataset.zoom) { var i = ZOOMS.indexOf(S.zoom); if (i < 0) i = 1; S.zoom = ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + Number(b.dataset.zoom)))]; }
+      if (b.dataset.fontOpt) S.font = b.dataset.fontOpt;
+      if (b.dataset.langOpt) S.lang = b.dataset.langOpt;
+      if (b.dataset.reset !== undefined) { S = Object.assign({}, DEF, { theme: 'light' }); }
+      save(); applySettings();
+    });
+  }
+
+  // Tabs on the home page
+  function showTab(name, push) {
+    var about = document.getElementById('view-about'), proj = document.getElementById('view-projects');
+    if (!about) return;
+    about.hidden = name !== 'about'; proj.hidden = name !== 'projects';
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+    var foot = document.getElementById('foot'); if (foot) foot.hidden = name !== 'about';
+    if (push) history.replaceState(null, '', name === 'projects' ? '#projects' : '#about');
+  }
+
+  // Carousel that steps one tile at a time
+  function carousel(box, keys, opts) {
+    var strip = box.querySelector('.strip'), dots = box.querySelector('.dots'), i = 0, hold = false;
+    function per() { return window.matchMedia('(max-width: 760px)').matches ? 2 : opts.per; }
+    function stops() { return Math.max(1, keys.length - per() + 1); }
+    function draw() {
+      if (i >= stops()) i = 0;
+      strip.style.transform = 'translateX(calc(-' + i + ' * (100% + 12px) / ' + per() + '))';
+      dots.innerHTML = '';
+      for (var n = 0; n < stops(); n++) {
+        var d = document.createElement('button');
+        d.setAttribute('aria-label', L().slide + ' ' + (n + 1));
+        if (n === i) d.setAttribute('aria-current', 'true');
+        d.addEventListener('click', (function (k) { return function () { i = k; draw(); }; })(n));
+        dots.appendChild(d);
+      }
+    }
+    box.querySelector('[data-prev]').onclick = function () { i = (i - 1 + stops()) % stops(); draw(); };
+    box.querySelector('[data-next]').onclick = function () { i = (i + 1) % stops(); draw(); };
+    box.onmouseenter = function () { hold = true; }; box.onmouseleave = function () { hold = false; };
+    box.addEventListener('focusin', function () { hold = true; }); box.addEventListener('focusout', function () { hold = false; });
+    clearInterval(box._t);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) box._t = setInterval(function () { if (!hold && !document.hidden) { i = (i + 1) % stops(); draw(); } }, 3500);
+    if (box._r) window.removeEventListener('resize', box._r);
+    box._r = draw; window.addEventListener('resize', draw);
+    draw();
+  }
+
+  function featTile(p, tag) {
+    var t = T(p);
+    var inner = '<span class="feat-top"><span class="ibox">' + svg(p.icon) + '</span><span aria-hidden="true">→</span></span>' +
+      '<span class="feat-bottom"><span class="badge">' + esc(t.badge) + '</span><strong>' + esc(t.short) + '</strong>' + (tag === 'a' ? '<small>' + esc(t.desc) + '</small>' : '') + '</span>';
+    if (tag === 'a') return '<a class="feat p-' + p.key + '" href="index.html?p=' + p.key + '#projects">' + inner + '</a>';
+    return '<button class="feat p-' + p.key + '" data-open="' + p.key + '" aria-label="' + esc(t.name) + '">' + inner + '</button>';
+  }
+
+  // Home page content
+  var openKey = null, lastFocus = null;
+  function renderHome() {
+    var tl = document.getElementById('timeline'); if (!tl) return;
+    tl.innerHTML = STEPS.map(function (s, n) {
+      var w = typeof s.when === 'string' ? s.when : s.when[S.lang];
+      return '<li class="step' + (s.now ? ' now' : '') + '" style="animation-delay:' + (.35 + n * .1).toFixed(2) + 's"><span class="node">' + svg(s.icon) + '</span><div class="scard">' +
+        '<div class="scard-top"><strong>' + esc(s[S.lang][0]) + '</strong><span class="when">' + esc(w) + '</span></div><p>' + esc(s[S.lang][1]) +
+        ' <span class="when-inline"><b>· ' + esc(w) + '</b></span></p></div></li>';
+    }).join('');
+    document.getElementById('tools').innerHTML = TOOLS.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('');
+    document.getElementById('interests').innerHTML = INTERESTS[S.lang].map(function (t) { return '<li class="chip soft">' + esc(t) + '</li>'; }).join('');
+    var hl = document.getElementById('hl');
+    hl.querySelector('.strip').innerHTML = FEATURED.map(function (k) { return featTile(byKey(k), 'button'); }).join('');
+    carousel(hl, FEATURED, { per: 3 });
+    document.getElementById('grid').innerHTML = PROJECTS.map(function (p, n) {
+      var t = T(p);
+      return '<button class="card p-' + p.key + '" data-open="' + p.key + '" style="animation-delay:' + (.05 + n * .07).toFixed(2) + 's">' +
+        '<span class="band"><span class="ibox">' + svg(p.icon) + '</span></span><span class="card-body"><span class="role">' + esc(t.role) + '</span>' +
+        '<h3>' + esc(t.name) + '</h3><span class="desc">' + esc(t.desc) + '</span><span class="card-foot"><span class="tags">' +
+        p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span><span class="open">' + esc(L().openTile) + '</span></span></span>' +
+        '<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>';
+    }).join('');
+    if (openKey) fillSheet(openKey);
+  }
+  function byKey(k) { return PROJECTS.filter(function (p) { return p.key === k; })[0]; }
+
+  function fillSheet(k) {
+    var p = byKey(k), t = T(p), sh = document.getElementById('sheet');
+    sh.className = 'sheet p-' + k;
+    var link = p.page ? '<a class="cta" href="' + p.page + '">' + esc(t.cta) + ' →</a>' : (p.link ? '<a class="cta" href="' + p.link + '" target="_blank" rel="noopener">' + esc(t.cta) + ' →</a>' : '');
+    sh.innerHTML = '<div class="sheet-top"><span class="ibox">' + svg(p.icon) + '</span><button class="close" data-close aria-label="' + esc(L().close) + '"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<p class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</p><h2 id="sheetTitle">' + esc(t.name) + '</h2><p class="long">' + esc(t.long) + '</p>' +
+      '<div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link;
+  }
+  function openSheet(k) {
+    openKey = k; lastFocus = document.activeElement; fillSheet(k);
+    var dim = document.getElementById('dim'); dim.hidden = false; document.body.style.overflow = 'hidden';
+    dim.querySelector('[data-close]').focus();
+  }
+  function closeSheet() {
+    openKey = null; document.getElementById('dim').hidden = true; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  function setupHome() {
+    if (!document.getElementById('view-about')) return;
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab, true); }); });
+    document.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-open]');
+      if (o) { if (o.classList.contains('feat')) showTab('projects', true); openSheet(o.dataset.open); return; }
+      if (e.target.closest('[data-see-all]')) { showTab('projects', true); window.scrollTo(0, 0); }
+      if (e.target.closest('[data-close]') || e.target.id === 'dim') closeSheet();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openKey) closeSheet(); });
+    var q = new URLSearchParams(location.search).get('p');
+    showTab(location.hash === '#projects' || q ? 'projects' : 'about', false);
+    if (q && byKey(q)) setTimeout(function () { openSheet(q); }, 50);
+  }
+
+  // QLoop page content
+  function renderCase() {
+    var more = document.getElementById('more'); if (!more) return;
+    var keys = FEATURED.filter(function (k) { return k !== 'qloop'; });
+    more.querySelector('.strip').innerHTML = keys.map(function (k) { return featTile(byKey(k), 'a'); }).join('');
+    carousel(more, keys, { per: 3 });
+    document.getElementById('skills').innerHTML = L().q_skills.split('|').map(function (x) { return '<span class="s">' + esc(x) + '</span>'; }).join('');
+    var q = T(byKey('qloop'));
+    document.getElementById('qRole').textContent = q.role; document.getElementById('qWhen').textContent = q.when;
+    document.getElementById('qRole2').textContent = q.role; document.getElementById('qWhen2').textContent = q.when;
+      }
+
+  function renderAll() { renderHome(); renderCase(); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });
+    setupHeader(); setupHome(); applySettings();
+  });
+  // Apply colours before first paint to avoid a flash
+  root.setAttribute('data-theme', S.theme); root.setAttribute('data-font', S.font); root.style.fontSize = S.zoom + '%'; root.classList.toggle('bw', S.bw);
+})();
