@@ -493,3 +493,6 @@ button { font: inherit; color: inherit; }
 .side-nav { position: absolute; top: 50%; z-index: 40; width: 44px; height: 44px; margin-top: -22px; font-size: 1rem; box-shadow: 0 4px 14px rgba(11, 31, 77, .12); }
 .side-nav.prev { left: 0; }
 .side-nav.next { right: 0; }
+/* Centre the small icons in the case study headings */
+.sec h2 span i { display: flex; align-items: center; justify-content: center; font-style: normal; }
+.sec h2 svg { display: block; }
