@@ -203,7 +203,10 @@
     var inner = '<span class="feat-top"><span class="ibox">' + svg(p.icon) + '</span><span aria-hidden="true">→</span></span>' +
       '<span class="feat-bottom"><span class="badge">' + esc(t.badge) + '</span><strong>' + esc(t.short) + '</strong>' + (tag === 'a' ? '<small>' + esc(t.desc) + '</small>' : '') + '</span>';
     if (tag === 'a') return '<a class="feat p-' + p.key + '" href="index.html?p=' + p.key + '#projects">' + inner + '</a>';
-    return '<button class="feat p-' + p.key + '" data-open="' + p.key + '" aria-label="' + esc(t.name) + '">' + inner + '</button>';
+    // Highlighted projects use small portrait cards like the project deck
+    inner = '<span class="mini-band"><span class="ibox">' + svg(p.icon) + '</span></span>' +
+      '<span class="mini-body"><span class="badge">' + esc(t.badge) + '</span><span class="role">' + esc(t.role) + '</span><strong>' + esc(t.short) + '</strong><span class="mini-more">' + esc(L().readMore) + ' →</span></span>';
+    return '<button class="feat mini p-' + p.key + '" data-open="' + p.key + '" aria-label="' + esc(t.name) + '">' + inner + '</button>';
   }
 
   // Home page content
@@ -219,7 +222,7 @@
     document.getElementById('interests').innerHTML = INTERESTS[S.lang].map(function (t) { return '<li class="chip soft">' + esc(t) + '</li>'; }).join('');
     var hl = document.getElementById('hl');
     hl.querySelector('.strip').innerHTML = FEATURED.map(function (k) { return featTile(byKey(k), 'button'); }).join('');
-    carousel(hl, FEATURED, { per: 3 });
+    carousel(hl, FEATURED, { per: 4 });
     renderDeck();
     document.getElementById('grid').innerHTML = PROJECTS.map(function (p, n) {
       var t = T(p);
