@@ -69,7 +69,7 @@
       follow: 'Follow along my journey through analytics, AI, and health!', toolkit: 'Toolkit', interests: 'Research & project interests',
       exp: 'Experience and Education', hl: 'Highlighted projects', seeAll: 'See all', openTile: 'Open →', connect: 'Let’s connect',
       connectSub: 'Open to coffee chats, collaborations, and Summer 2027 internships.', email: 'Email', a11y: 'Accessibility', reset: 'Reset',
-      dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read',
+      dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read', easyOff: 'Turn off easy read', onPage: 'On this page', aboutMe: 'About me', skillsH: 'Skills and interests', contactH: 'Contact', toolsL: 'Tools', interestsL: 'Interests', openLine: 'I am open to Summer 2027 internships.', otherLang: 'Français', newTab: 'opens in a new tab', skip: 'Skip to main content', placeL: 'Where', viewLink: 'Read the case study', repoLink: 'View the code repository',
       themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
       back: '← Back to projects', allProjects: '← All projects', readMore: 'Read more', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
       q_tag: 'Keeping every waiting patient in the loop.', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
@@ -86,7 +86,7 @@
       follow: 'Suivez mon parcours entre analytique, IA et santé !', toolkit: 'Boîte à outils', interests: 'Intérêts de recherche et de projets',
       exp: 'Expérience et formation', hl: 'Projets en vedette', seeAll: 'Tout voir', openTile: 'Ouvrir →', connect: 'Restons en contact',
       connectSub: 'Ouverte aux cafés-rencontres, aux collaborations et aux stages de l’été 2027.', email: 'Courriel', a11y: 'Accessibilité', reset: 'Réinitialiser',
-      dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile',
+      dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile', easyOff: 'Désactiver la lecture facile', onPage: 'Sur cette page', aboutMe: 'À propos de moi', skillsH: 'Compétences et intérêts', contactH: 'Contact', toolsL: 'Outils', interestsL: 'Intérêts', openLine: 'Je suis disponible pour un stage à l’été 2027.', otherLang: 'English', newTab: 's’ouvre dans un nouvel onglet', skip: 'Passer au contenu principal', placeL: 'Où', viewLink: 'Lire l’étude de cas', repoLink: 'Voir le dépôt',
       themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
       back: '← Retour aux projets', allProjects: '← Tous les projets', readMore: 'En savoir plus', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
       q_tag: 'Pour que chaque patient en attente reste suivi.', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
@@ -100,9 +100,10 @@
   };
 
   // Saved settings (kept in this browser only)
-  var DEF = { theme: null, bw: false, zoom: 100, font: 'inter', lang: 'en' };
+  var DEF = { theme: null, bw: false, zoom: 100, font: 'inter', lang: 'en', easy: false };
   var S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem('cv-settings') || '{}')); } catch (e) { /* Storage blocked, keep defaults */ }
+  if (S.font === 'lexend') S.font = 'inter';
   if (!S.theme) S.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   function save() { try { localStorage.setItem('cv-settings', JSON.stringify(S)); } catch (e) { /* Ignore */ } }
   var ZOOMS = [90, 100, 110, 125, 140];
@@ -115,6 +116,7 @@
     root.setAttribute('data-theme', S.theme);
     root.setAttribute('data-font', S.font);
     root.classList.toggle('bw', S.bw);
+    root.classList.toggle('easy', S.easy);
     root.style.fontSize = S.zoom + '%';
     root.lang = S.lang;
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = L()[el.dataset.i18n]; });
@@ -130,7 +132,7 @@
       m.querySelector('output').textContent = S.zoom + '%';
       m.querySelector('[data-zoom="-1"]').disabled = S.zoom === ZOOMS[0];
       m.querySelector('[data-zoom="1"]').disabled = S.zoom === ZOOMS[ZOOMS.length - 1];
-      var easy = m.querySelector('[data-font-opt="lexend"]'); if (easy) easy.textContent = L().easy;
+      m.querySelector('[data-set="easy"]').setAttribute('aria-checked', String(S.easy));
     }
     renderAll();
   }
@@ -149,6 +151,7 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.set === 'dark') S.theme = S.theme === 'dark' ? 'light' : 'dark';
       if (b.dataset.set === 'bw') S.bw = !S.bw;
+      if (b.dataset.set === 'easy') { S.easy = !S.easy; menu.hidden = true; a11y.setAttribute('aria-expanded', 'false'); window.scrollTo(0, 0); }
       if (b.dataset.zoom) { var i = ZOOMS.indexOf(S.zoom); if (i < 0) i = 1; S.zoom = ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + Number(b.dataset.zoom)))]; }
       if (b.dataset.fontOpt) S.font = b.dataset.fontOpt;
       if (b.dataset.langOpt) S.lang = b.dataset.langOpt;
@@ -395,12 +398,41 @@
     document.getElementById('qRole2').textContent = q.role; document.getElementById('qWhen2').textContent = q.when;
       }
 
-  function renderAll() { renderHome(); renderCase(); }
+  // Easy read: one plain page with everything on it, built so screen readers can move by heading, list and landmark
+  var easyWas = false;
+  function renderEasy() {
+    var box = document.getElementById('easy'), wrap = document.querySelector('.wrap'); if (!box || !document.getElementById('view-about')) return;
+    box.hidden = !S.easy; if (wrap) wrap.hidden = S.easy;
+    if (!S.easy) { box.innerHTML = ''; easyWas = false; return; }
+    var l = L(), sec = function (id, t) { return '<h2 id="' + id + '" tabindex="-1">' + esc(t) + '</h2>'; };
+    var dl = function (rows) { return '<dl class="easy-dl">' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>'; };
+    var exp = STEPS.map(function (st) { var w = typeof st.when === 'string' ? st.when : st.when[S.lang];
+      return '<tr><td>' + esc(w) + '</td><th scope="row">' + esc(st[S.lang][1]) + '</th><td>' + esc(st[S.lang][0]) + '</td></tr>'; }).join('');
+    var proj = PROJECTS.map(function (p) { var t = T(p), short = t.short || t.name;
+      var link = p.page ? '<p><a href="' + p.page + '">' + esc(l.viewLink) + ', ' + esc(short) + '</a></p>' : (p.link ? '<p><a href="' + p.link + '" target="_blank" rel="noopener">' + esc(l.repoLink) + ', ' + esc(short) + ' (' + esc(l.newTab) + ')</a></p>' : '');
+      return '<li><h3>' + esc(t.name) + '</h3>' + dl([[l.role, esc(t.role)], [l.timeline, esc(t.when)], [l.toolsL, esc(p.tools[S.lang].join(', '))]]) + '<p>' + esc(t.long) + '</p>' + link + '</li>'; }).join('');
+    var nt = ' (' + esc(l.newTab) + ')';
+    box.innerHTML = '<a class="skip" href="#e-about">' + esc(l.skip) + '</a>' +
+      '<nav class="easy-nav" aria-label="' + esc(l.onPage) + '"><p class="en-name">Cathy Vu</p><p>' + esc(l.sub) + '</p><p class="en-h">' + esc(l.onPage) + '</p><ul>' +
+      '<li><a href="#e-about">' + esc(l.aboutMe) + '</a></li><li><a href="#e-exp">' + esc(l.exp) + '</a></li><li><a href="#e-proj">' + esc(l.projects) + '</a></li><li><a href="#e-skills">' + esc(l.skillsH) + '</a></li><li><a href="#e-contact">' + esc(l.contactH) + '</a></li></ul>' +
+      '<p><button class="easy-link" data-easy-off>' + esc(l.easyOff) + '</button></p><p><button class="easy-link" data-easy-lang lang="' + (S.lang === 'en' ? 'fr' : 'en') + '">' + esc(l.otherLang) + '</button></p></nav>' +
+      '<main class="easy-main"><h1 id="e-about" tabindex="-1">' + esc(l.aboutMe) + '</h1><p>' + esc(l.bio) + '</p><p><strong>' + esc(l.openLine) + '</strong></p>' +
+      sec('e-exp', l.exp) + '<table class="easy-exp"><caption class="sr-only">' + esc(l.exp) + '</caption><thead><tr><th scope="col">' + esc(l.timeline) + '</th><th scope="col">' + esc(l.role) + '</th><th scope="col">' + esc(l.placeL) + '</th></tr></thead><tbody>' + exp + '</tbody></table>' +
+      sec('e-proj', l.projects) + '<ul class="easy-proj">' + proj + '</ul>' +
+      sec('e-skills', l.skillsH) + dl([[l.toolsL, esc(TOOLS.join(', '))], [l.interestsL, esc(INTERESTS[S.lang].join(', '))]]) +
+      sec('e-contact', l.contactH) + dl([[l.email, '<a href="mailto:cathy.vu2@mail.mcgill.ca">cathy.vu2@mail.mcgill.ca</a>'], ['LinkedIn', '<a href="https://www.linkedin.com/in/cathyvvu/" target="_blank" rel="noopener">linkedin.com/in/cathyvvu' + nt + '</a>'], ['GitHub', '<a href="https://github.com/cathyvvu" target="_blank" rel="noopener">github.com/cathyvvu' + nt + '</a>']]) + '</main>';
+    if (!easyWas) { easyWas = true; var h = document.getElementById('e-about'); if (h) h.focus(); }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-easy-off]')) { S.easy = false; save(); applySettings(); window.scrollTo(0, 0); }
+    if (e.target.closest('[data-easy-lang]')) { S.lang = S.lang === 'en' ? 'fr' : 'en'; save(); applySettings(); }
+  });
+  function renderAll() { renderHome(); renderCase(); renderEasy(); }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });
     setupHeader(); setupHome(); applySettings();
   });
   // Apply colours before first paint to avoid a flash
-  root.setAttribute('data-theme', S.theme); root.setAttribute('data-font', S.font); root.style.fontSize = S.zoom + '%'; root.classList.toggle('bw', S.bw);
+  root.setAttribute('data-theme', S.theme); root.setAttribute('data-font', S.font); root.style.fontSize = S.zoom + '%'; root.classList.toggle('bw', S.bw); root.classList.toggle('easy', S.easy);
 })();

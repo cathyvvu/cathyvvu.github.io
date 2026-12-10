@@ -496,3 +496,54 @@ button { font: inherit; color: inherit; }
 /* Centre the small icons in the case study headings */
 .sec h2 span i { display: flex; align-items: center; justify-content: center; font-style: normal; }
 .sec h2 svg { display: block; }
+
+/* Easy read mode, plain and calm */
+html.easy, html.easy body { background: #fff; color: #111827; }
+html.easy *, html.easy *::before, html.easy *::after { animation: none !important; transition: none !important; }
+.easy-page { display: flex; gap: 3.5rem; max-width: 70rem; margin: 0 auto; padding: 2rem 2.5rem 4rem; font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 1.125rem; line-height: 1.7; color: #111827; }
+.easy-page[hidden] { display: none; }
+.easy-page a { color: #0a58a5; text-decoration: underline; text-underline-offset: 3px; }
+.easy-page a:focus-visible, .easy-link:focus-visible, .easy-page [tabindex="-1"]:focus-visible { outline: 3px solid #0a58a5; outline-offset: 3px; }
+.easy-nav { flex: none; width: 14rem; position: sticky; top: 1.25rem; align-self: flex-start; }
+.easy-nav p { margin: 0 0 .5rem; font-size: .95rem; }
+.easy-nav .en-name { font-size: 1.35rem; font-weight: 700; margin-bottom: .2rem; }
+.easy-nav .en-h { margin: 1.4rem 0 .4rem; font-size: 1.05rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.easy-nav ul { margin: 0 0 1.4rem; padding: 0; list-style: none; line-height: 2; }
+.easy-link { cursor: pointer; border: none; background: none; padding: 0; font: inherit; font-size: 1rem; font-weight: 700; color: #0a58a5; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.easy-main { flex: 1; max-width: 47rem; }
+.easy-main h1, .easy-main h2 { margin: 2.6rem 0 .9rem; font-size: 1.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.easy-main h1 { margin-top: 0; font-size: 2.1rem; }
+.easy-main h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.easy-main p { margin: 0 0 .8rem; }
+.easy-exp { border-collapse: collapse; width: 100%; }
+.easy-exp th, .easy-exp td { text-align: left; vertical-align: top; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid #d1d5db; }
+.easy-exp thead th { font-size: .95rem; }
+.easy-exp td:first-child { white-space: nowrap; font-weight: 700; }
+.easy-proj { margin: 0; padding: 0; list-style: none; }
+.easy-proj li { margin: 0 0 2rem; }
+.easy-dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0 0 .8rem; }
+.easy-dl dt { font-weight: 700; }
+.easy-dl dd { margin: 0; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem 1rem; }
+@media (max-width: 760px) {
+  .easy-page { display: block; padding: 1.25rem 1rem 3rem; font-size: 1.06rem; }
+  .easy-nav { position: static; width: auto; border-bottom: 2px solid #111827; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .easy-exp thead { display: none; }
+  .easy-exp tr { display: block; padding: .6rem 0; border-bottom: 1px solid #d1d5db; }
+  .easy-exp th, .easy-exp td { display: block; padding: 0; border: none; }
+}
+
+/* Easy read on the case study page, same content in a plain single column */
+html.easy body { --font: Verdana, Geneva, Tahoma, sans-serif; }
+html.easy .p-qloop .tile, html.easy .p-qloop.tile, html.easy main.p-qloop .hero { background: none; border: none; box-shadow: none; padding: 0; border-radius: 0; }
+html.easy main.p-qloop { max-width: 47rem; margin: 0 auto; font-size: 1.125rem; line-height: 1.7; color: #111827; }
+html.easy main.p-qloop .hero, html.easy main.p-qloop .hero-l { display: block; }
+html.easy main.p-qloop .ibox, html.easy main.p-qloop .sec h2 > span:first-child, html.easy main.p-qloop .hero-btns, html.easy main.p-qloop .more-head { display: none; }
+html.easy main.p-qloop h1, html.easy main.p-qloop h2 { text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
+html.easy main.p-qloop .case, html.easy main.p-qloop .secs { display: block; margin-top: 1.5rem; }
+html.easy main.p-qloop .sec { margin-top: 1.6rem; }
+html.easy main.p-qloop .sec h2 { font-size: 1.5rem; }
+html.easy main.p-qloop .skills span.s { background: none; padding: 0; }
+html.easy main.p-qloop .skills span.s + span.s::before { content: ", "; }
+html.easy main.p-qloop .skills { gap: .3rem 0; } html.easy main.p-qloop .skills .label { margin-right: .6rem; }
