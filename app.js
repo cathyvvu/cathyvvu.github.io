@@ -71,7 +71,7 @@
       connectSub: 'Open to coffee chats, collaborations, and Summer 2027 internships.', email: 'Email', a11y: 'Accessibility', reset: 'Reset',
       dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read',
       themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
-      back: '← Back to projects', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
+      back: '← Back to projects', allProjects: '← All projects', readMore: 'Read more', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
       q_tag: 'Keeping every waiting patient in the loop.', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
       q_status: 'Coding the prototype', q_cta: 'See all projects',
       q_s1: 'The problem', q_t1: 'After triage, ED patients can wait a long time between reassessments, so a patient who is getting worse can go unnoticed.',
@@ -88,7 +88,7 @@
       connectSub: 'Ouverte aux cafés-rencontres, aux collaborations et aux stages de l’été 2027.', email: 'Courriel', a11y: 'Accessibilité', reset: 'Réinitialiser',
       dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile',
       themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
-      back: '← Retour aux projets', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
+      back: '← Retour aux projets', allProjects: '← Tous les projets', readMore: 'En savoir plus', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
       q_tag: 'Pour que chaque patient en attente reste suivi.', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
       q_status: 'Prototype en développement', q_cta: 'Voir tous les projets',
       q_s1: 'Le problème', q_t1: 'Après le triage, les patients des urgences peuvent attendre longtemps entre deux réévaluations, si bien qu’un patient dont l’état s’aggrave peut passer inaperçu.',
@@ -227,6 +227,7 @@
         '<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>';
     }).join('');
     if (openKey) fillSheet(openKey);
+    if (typeof zoomKey !== 'undefined' && zoomKey) fillZoom(zoomKey);
   }
   function isPhone() { return window.matchMedia('(max-width: 760px)').matches; }
   function byKey(k) { return PROJECTS.filter(function (p) { return p.key === k; })[0]; }
@@ -258,7 +259,7 @@
       var link = p.page ? '<a class="cta" href="' + p.page + '">' + esc(t.cta) + ' →</a>' : (p.link ? '<a class="cta" href="' + p.link + '" target="_blank" rel="noopener">' + esc(t.cta) + ' →</a>' : '');
       return '<div class="pcard p-' + k + '" data-card="' + k + '" role="button" tabindex="0" aria-label="' + esc(t.name) + '"><div class="pinner">' +
         '<div class="face front"><div class="fband"><span class="badge">' + esc(t.badge) + '</span><span class="ibox">' + svg(p.icon) + '</span></div>' +
-        '<div class="fbody"><span class="role">' + esc(t.role) + '</span><h3>' + esc(t.name) + '</h3><p class="desc">' + esc(t.desc) + '</p><span class="flip-hint">' + esc(L().flipHint) + ' ↻</span></div></div>' +
+        '<div class="fbody"><span class="role">' + esc(t.role) + '</span><h3>' + esc(t.name) + '</h3><p class="desc">' + esc(t.desc) + '</p><span class="flip-hint">' + esc(L().readMore) + ' →</span></div></div>' +
         '<div class="face back"><div class="back-top"><span class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</span><span class="turn" aria-hidden="true">↺</span></div>' +
         '<h3>' + esc(t.name) + '</h3><p class="long">' + esc(t.long) + '</p><div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link + '</div>' +
         '</div></div>';
@@ -289,31 +290,73 @@
   var deckHold = false;
   setInterval(function () {
     var v = document.getElementById('view-projects');
-    if (!v || v.hidden || deckHold || D.open || document.hidden || isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!v || v.hidden || deckHold || D.open || zoomKey || document.hidden || isPhone() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     step(1);
   }, 3500);
   function pick(k, open) { D.sel = k; D.open = !!open; layoutDeck(); }
   function step(d) { var i = D.order.indexOf(D.sel), n = D.order.length; pick(D.order[(i + d + n) % n], false); }
 
+  // On wider screens a clicked card zooms up into one big card
+  var zoomKey = null, zoomFrom = null;
+  function cardRect(k) {
+    var el = document.querySelector('#hand [data-card="' + k + '"]') || document.querySelector('#grid [data-open="' + k + '"]');
+    return el && el.offsetParent ? el.getBoundingClientRect() : null;
+  }
+  function placeZoom(z, r) {
+    z.style.left = r.left + 'px'; z.style.top = r.top + 'px'; z.style.width = r.width + 'px'; z.style.height = r.height + 'px';
+  }
+  function fillZoom(k) {
+    var p = byKey(k), t = T(p), z = document.getElementById('zoom'), n = PROJECTS.indexOf(p) + 1;
+    var link = p.page ? '<a class="cta" href="' + p.page + '">' + esc(t.cta) + ' →</a>' : (p.link ? '<a class="cta" href="' + p.link + '" target="_blank" rel="noopener">' + esc(t.cta) + ' →</a>' : '');
+    z.className = 'zbox p-' + k;
+    z.innerHTML = '<div class="z-band"><div class="z-top"><button class="z-back" data-zclose>' + esc(L().allProjects) + '</button><span class="z-nav"><span>' + n + ' / ' + PROJECTS.length + '</span>' +
+      '<button class="nav" data-zprev aria-label="' + esc(L().prev) + '">←</button><button class="nav" data-znext aria-label="' + esc(L().next) + '">→</button></span></div>' +
+      '<div class="z-title"><span class="ibox">' + svg(p.icon) + '</span><h2 id="zoomTitle">' + esc(t.name) + '</h2></div></div>' +
+      '<div class="z-body"><div><p class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</p><p class="long">' + esc(t.long) + '</p></div>' +
+      '<div class="z-side"><span class="badge">' + esc(t.badge) + '</span><div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link + '</div></div>';
+  }
+  function openZoom(k) {
+    var z = document.getElementById('zoom'), bg = document.getElementById('zoomBg');
+    zoomKey = k; lastFocus = document.activeElement; fillZoom(k);
+    var r = cardRect(k) || { left: innerWidth / 2 - 150, top: innerHeight / 2 - 200, width: 300, height: 400 };
+    z.classList.remove('full'); placeZoom(z, r); z.hidden = false; bg.hidden = false; document.body.style.overflow = 'hidden';
+    void z.offsetWidth;
+    requestAnimationFrame(function () { z.classList.add('full'); z.removeAttribute('style'); bg.classList.add('on'); });
+    setTimeout(function () { var b = z.querySelector('[data-zclose]'); if (b) b.focus(); }, 60);
+  }
+  function closeZoom() {
+    if (!zoomKey) return;
+    var z = document.getElementById('zoom'), bg = document.getElementById('zoomBg'), r = cardRect(zoomKey);
+    var full = z.getBoundingClientRect(); placeZoom(z, full); z.classList.remove('full'); void z.offsetWidth;
+    if (r) placeZoom(z, r); else z.style.opacity = 0;
+    z.classList.add('closing'); bg.classList.remove('on');
+    var k = zoomKey; zoomKey = null;
+    setTimeout(function () { z.hidden = true; bg.hidden = true; z.classList.remove('closing'); z.removeAttribute('style'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }, 480);
+  }
+  function stepZoom(d) { var i = PROJECTS.indexOf(byKey(zoomKey)), n = PROJECTS.length; zoomKey = PROJECTS[(i + d + n) % n].key; fillZoom(zoomKey); pick(zoomKey, false); var b = document.querySelector('#zoom [data-zclose]'); if (b) b.focus(); }
   function setupHome() {
     if (!document.getElementById('view-about')) return;
     document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab, true); }); });
     document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-zclose]') || e.target.id === 'zoomBg') { closeZoom(); return; }
+      if (e.target.closest('[data-zprev]')) { stepZoom(-1); return; }
+      if (e.target.closest('[data-znext]')) { stepZoom(1); return; }
       var o = e.target.closest('[data-open]');
       if (o) {
         if (isPhone()) { if (o.classList.contains('feat')) showTab('projects', true); openSheet(o.dataset.open); }
-        else { showTab('projects', true); pick(o.dataset.open, true); window.scrollTo(0, 0); }
+        else { showTab('projects', true); pick(o.dataset.open, false); window.scrollTo(0, 0); setTimeout(function () { openZoom(o.dataset.open); }, 60); }
         return;
       }
       if (e.target.closest('[data-close]') || e.target.id === 'dim') { closeSheet(); return; }
       if (e.target.closest('[data-see-all]')) { showTab('projects', true); window.scrollTo(0, 0); return; }
       var c = e.target.closest('[data-card]');
-      if (c && !e.target.closest('a')) { var k = c.dataset.card; if (k === D.sel) { D.open = !D.open; layoutDeck(); } else pick(k, false); return; }
+      if (c && !e.target.closest('a')) { var k = c.dataset.card; if (k === D.sel) openZoom(k); else pick(k, false); return; }
       var dp = e.target.closest('[data-pick]'); if (dp) { pick(dp.dataset.pick, false); return; }
       if (e.target.closest('[data-deck-prev]')) step(-1);
       if (e.target.closest('[data-deck-next]')) step(1);
     });
     document.addEventListener('keydown', function (e) {
+      if (zoomKey) { if (e.key === 'Escape') closeZoom(); if (e.key === 'ArrowRight') stepZoom(1); if (e.key === 'ArrowLeft') stepZoom(-1); return; }
       var c = e.target.closest && e.target.closest('[data-card]');
       if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
       if (document.getElementById('view-projects').hidden || isPhone() || openKey) { if (e.key === 'Escape' && openKey) closeSheet(); return; }
@@ -327,7 +370,7 @@
     if (stage) { stage.addEventListener('mouseenter', function () { deckHold = true; }); stage.addEventListener('mouseleave', function () { deckHold = false; }); stage.addEventListener('focusin', function () { deckHold = true; }); stage.addEventListener('focusout', function () { deckHold = false; }); }
     var q = new URLSearchParams(location.search).get('p');
     showTab(location.hash === '#projects' || q ? 'projects' : 'about', false);
-    if (q && byKey(q)) { if (isPhone()) setTimeout(function () { openSheet(q); }, 50); else pick(q, true); }
+    if (q && byKey(q)) { if (isPhone()) setTimeout(function () { openSheet(q); }, 50); else { pick(q, false); setTimeout(function () { openZoom(q); }, 120); } }
   }
 
   // QLoop page content
