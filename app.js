@@ -308,20 +308,30 @@
   function fillZoom(k) {
     var p = byKey(k), t = T(p), z = document.getElementById('zoom'), n = PROJECTS.indexOf(p) + 1;
     var link = p.page ? '<a class="cta" href="' + p.page + '">' + esc(t.cta) + ' →</a>' : (p.link ? '<a class="cta" href="' + p.link + '" target="_blank" rel="noopener">' + esc(t.cta) + ' →</a>' : '');
-    z.className = 'zbox p-' + k;
+    // Swap only the colour class so an open card stays open
+    Array.prototype.slice.call(z.classList).forEach(function (c) { if (c.indexOf('p-') === 0) z.classList.remove(c); });
+    z.classList.add('zbox', 'p-' + k);
     z.innerHTML = '<div class="z-band"><div class="z-top"><button class="z-back" data-zclose>' + esc(L().allProjects) + '</button><span class="z-nav"><span>' + n + ' / ' + PROJECTS.length + '</span>' +
       '<button class="nav" data-zprev aria-label="' + esc(L().prev) + '">←</button><button class="nav" data-znext aria-label="' + esc(L().next) + '">→</button></span></div>' +
       '<div class="z-title"><span class="ibox">' + svg(p.icon) + '</span><h2 id="zoomTitle">' + esc(t.name) + '</h2></div></div>' +
       '<div class="z-body"><div><p class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</p><p class="long">' + esc(t.long) + '</p></div>' +
       '<div class="z-side"><span class="badge">' + esc(t.badge) + '</span><div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link + '</div></div>';
   }
+  // The open card fills the Projects box, just inside its edges
+  function zoomTarget() {
+    var d = document.querySelector('.deck'), r = d && d.offsetParent ? d.getBoundingClientRect() : null, m = 14;
+    if (!r) return { left: 26, top: 26, width: innerWidth - 52, height: innerHeight - 52 };
+    return { left: r.left + m, top: Math.max(m, r.top + m), width: r.width - 2 * m, height: Math.min(r.height, innerHeight - r.top) - 2 * m };
+  }
+  window.addEventListener('resize', function () { if (zoomKey) placeZoom(document.getElementById('zoom'), zoomTarget()); });
   function openZoom(k) {
     var z = document.getElementById('zoom'), bg = document.getElementById('zoomBg');
+    var deck = document.querySelector('.deck'); if (deck && deck.getBoundingClientRect().bottom > innerHeight) deck.scrollIntoView({ block: 'nearest' });
     zoomKey = k; lastFocus = document.activeElement; fillZoom(k);
     var r = cardRect(k) || { left: innerWidth / 2 - 150, top: innerHeight / 2 - 200, width: 300, height: 400 };
     z.classList.remove('full'); placeZoom(z, r); z.hidden = false; bg.hidden = false; document.body.style.overflow = 'hidden';
     void z.offsetWidth;
-    requestAnimationFrame(function () { z.classList.add('full'); z.removeAttribute('style'); bg.classList.add('on'); });
+    requestAnimationFrame(function () { z.classList.add('full'); placeZoom(z, zoomTarget()); bg.classList.add('on'); });
     setTimeout(function () { var b = z.querySelector('[data-zclose]'); if (b) b.focus(); }, 60);
   }
   function closeZoom() {
@@ -333,7 +343,7 @@
     var k = zoomKey; zoomKey = null;
     setTimeout(function () { z.hidden = true; bg.hidden = true; z.classList.remove('closing'); z.removeAttribute('style'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }, 480);
   }
-  function stepZoom(d) { var i = PROJECTS.indexOf(byKey(zoomKey)), n = PROJECTS.length; zoomKey = PROJECTS[(i + d + n) % n].key; fillZoom(zoomKey); pick(zoomKey, false); var b = document.querySelector('#zoom [data-zclose]'); if (b) b.focus(); }
+  function stepZoom(d) { var i = PROJECTS.indexOf(byKey(zoomKey)), n = PROJECTS.length; zoomKey = PROJECTS[(i + d + n) % n].key; var z = document.getElementById('zoom'); fillZoom(zoomKey); z.classList.remove('swap'); void z.offsetWidth; z.classList.add('swap'); pick(zoomKey, false); var b = document.querySelector('#zoom [data-zclose]'); if (b) b.focus(); }
   function setupHome() {
     if (!document.getElementById('view-about')) return;
     document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab, true); }); });
