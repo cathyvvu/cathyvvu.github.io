@@ -71,7 +71,7 @@
       connectSub: 'Open to coffee chats, collaborations, and Summer 2027 internships.', email: 'Email', a11y: 'Accessibility', reset: 'Reset',
       dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read',
       themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
-      back: '← Back to projects', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
+      back: '← Back to projects', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
       q_tag: 'Keeping every waiting patient in the loop.', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
       q_status: 'Coding the prototype', q_cta: 'See all projects',
       q_s1: 'The problem', q_t1: 'After triage, ED patients can wait a long time between reassessments, so a patient who is getting worse can go unnoticed.',
@@ -88,7 +88,7 @@
       connectSub: 'Ouverte aux cafés-rencontres, aux collaborations et aux stages de l’été 2027.', email: 'Courriel', a11y: 'Accessibilité', reset: 'Réinitialiser',
       dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile',
       themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
-      back: '← Retour aux projets', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
+      back: '← Retour aux projets', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
       q_tag: 'Pour que chaque patient en attente reste suivi.', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
       q_status: 'Prototype en développement', q_cta: 'Voir tous les projets',
       q_s1: 'Le problème', q_t1: 'Après le triage, les patients des urgences peuvent attendre longtemps entre deux réévaluations, si bien qu’un patient dont l’état s’aggrave peut passer inaperçu.',
@@ -204,8 +204,7 @@
   }
 
   // Home page content
-  var openKey = null, lastFocus = null;
-  function renderHome() {
+    function renderHome() {
     var tl = document.getElementById('timeline'); if (!tl) return;
     tl.innerHTML = STEPS.map(function (s, n) {
       var w = typeof s.when === 'string' ? s.when : s.when[S.lang];
@@ -218,6 +217,7 @@
     var hl = document.getElementById('hl');
     hl.querySelector('.strip').innerHTML = FEATURED.map(function (k) { return featTile(byKey(k), 'button'); }).join('');
     carousel(hl, FEATURED, { per: 3 });
+    renderDeck();
     document.getElementById('grid').innerHTML = PROJECTS.map(function (p, n) {
       var t = T(p);
       return '<button class="card p-' + p.key + '" data-open="' + p.key + '" style="animation-delay:' + (.05 + n * .07).toFixed(2) + 's">' +
@@ -228,8 +228,10 @@
     }).join('');
     if (openKey) fillSheet(openKey);
   }
+  function isPhone() { return window.matchMedia('(max-width: 760px)').matches; }
   function byKey(k) { return PROJECTS.filter(function (p) { return p.key === k; })[0]; }
 
+  var openKey = null, lastFocus = null;
   function fillSheet(k) {
     var p = byKey(k), t = T(p), sh = document.getElementById('sheet');
     sh.className = 'sheet p-' + k;
@@ -247,19 +249,82 @@
     openKey = null; document.getElementById('dim').hidden = true; document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
+  // Fanned deck of project cards on the Projects tab (wider screens)
+  var D = { order: PROJECTS.map(function (p) { return p.key; }), sel: 'qloop', open: false };
+  function renderDeck() {
+    var hand = document.getElementById('hand'); if (!hand) return;
+    hand.innerHTML = D.order.map(function (k) {
+      var p = byKey(k), t = T(p);
+      var link = p.page ? '<a class="cta" href="' + p.page + '">' + esc(t.cta) + ' →</a>' : (p.link ? '<a class="cta" href="' + p.link + '" target="_blank" rel="noopener">' + esc(t.cta) + ' →</a>' : '');
+      return '<div class="pcard p-' + k + '" data-card="' + k + '" role="button" tabindex="0" aria-label="' + esc(t.name) + '"><div class="pinner">' +
+        '<div class="face front"><div class="fband"><span class="badge">' + esc(t.badge) + '</span><span class="ibox">' + svg(p.icon) + '</span></div>' +
+        '<div class="fbody"><span class="role">' + esc(t.role) + '</span><h3>' + esc(t.name) + '</h3><p class="desc">' + esc(t.desc) + '</p><span class="flip-hint">' + esc(L().flipHint) + ' ↻</span></div></div>' +
+        '<div class="face back"><div class="back-top"><span class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</span><span class="turn" aria-hidden="true">↺</span></div>' +
+        '<h3>' + esc(t.name) + '</h3><p class="long">' + esc(t.long) + '</p><div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link + '</div>' +
+        '</div></div>';
+    }).join('');
+    layoutDeck();
+  }
+  function layoutDeck() {
+    var hand = document.getElementById('hand'); if (!hand) return;
+    var phone = window.matchMedia('(max-width: 760px)').matches, n = D.order.length;
+    var gap = phone ? 24 : 60, ang = phone ? 4 : 4.5, lift = phone ? 26 : 60, si = D.order.indexOf(D.sel);
+    D.order.forEach(function (k, i) {
+      var el = hand.querySelector('[data-card="' + k + '"]'), on = k === D.sel, m = i - (n - 1) / 2;
+      // On phones the chosen card sits in the middle with the rest fanned behind it
+      if (phone) { m = i - si; if (m > n / 2) m -= n; if (m < -n / 2) m += n; }
+      el.style.transform = 'translateX(' + (m * gap) + 'px) rotate(' + (m * ang) + 'deg)' + (on ? ' translateY(-' + lift + 'px) scale(1.04)' : '');
+      el.style.zIndex = on ? 30 : (phone ? 20 - Math.abs(m) : 10 + i);
+      el.classList.toggle('on', on);
+      el.classList.toggle('flipped', on && D.open);
+      el.setAttribute('aria-pressed', String(on && D.open));
+    });
+    var t = T(byKey(D.sel));
+    document.getElementById('deckName').textContent = t.name;
+    document.getElementById('deckRole').textContent = t.role + ' · ' + t.when;
+    var dots = document.getElementById('deckDots');
+    dots.innerHTML = PROJECTS.map(function (p) { return '<button data-pick="' + p.key + '" aria-label="' + esc(T(p).name) + '"' + (p.key === D.sel ? ' aria-current="true"' : '') + '></button>'; }).join('');
+  }
+  function pick(k, open) { D.sel = k; D.open = !!open; layoutDeck(); }
+  function step(d) { var i = D.order.indexOf(D.sel), n = D.order.length; pick(D.order[(i + d + n) % n], false); }
+  function shuffleDeck() {
+    var o = D.order.slice();
+    for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = o[i]; o[i] = o[j]; o[j] = x; }
+    D.order = o; D.open = false; renderDeck();
+  }
+
   function setupHome() {
     if (!document.getElementById('view-about')) return;
     document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab, true); }); });
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-open]');
-      if (o) { if (o.classList.contains('feat')) showTab('projects', true); openSheet(o.dataset.open); return; }
-      if (e.target.closest('[data-see-all]')) { showTab('projects', true); window.scrollTo(0, 0); }
-      if (e.target.closest('[data-close]') || e.target.id === 'dim') closeSheet();
+      if (o) {
+        if (isPhone()) { if (o.classList.contains('feat')) showTab('projects', true); openSheet(o.dataset.open); }
+        else { showTab('projects', true); pick(o.dataset.open, true); window.scrollTo(0, 0); }
+        return;
+      }
+      if (e.target.closest('[data-close]') || e.target.id === 'dim') { closeSheet(); return; }
+      if (e.target.closest('[data-see-all]')) { showTab('projects', true); window.scrollTo(0, 0); return; }
+      var c = e.target.closest('[data-card]');
+      if (c && !e.target.closest('a')) { var k = c.dataset.card; if (k === D.sel) { D.open = !D.open; layoutDeck(); } else pick(k, false); return; }
+      var dp = e.target.closest('[data-pick]'); if (dp) { pick(dp.dataset.pick, false); return; }
+      if (e.target.closest('[data-deck-prev]')) step(-1);
+      if (e.target.closest('[data-deck-next]')) step(1);
+      if (e.target.closest('[data-shuffle]')) shuffleDeck();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openKey) closeSheet(); });
+    document.addEventListener('keydown', function (e) {
+      var c = e.target.closest && e.target.closest('[data-card]');
+      if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); }
+      if (document.getElementById('view-projects').hidden || isPhone() || openKey) { if (e.key === 'Escape' && openKey) closeSheet(); return; }
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'Escape' && openKey) closeSheet();
+      else if (e.key === 'Escape' && D.open) { D.open = false; layoutDeck(); }
+    });
+    window.addEventListener('resize', layoutDeck);
     var q = new URLSearchParams(location.search).get('p');
     showTab(location.hash === '#projects' || q ? 'projects' : 'about', false);
-    if (q && byKey(q)) setTimeout(function () { openSheet(q); }, 50);
+    if (q && byKey(q)) { if (isPhone()) setTimeout(function () { openSheet(q); }, 50); else pick(q, true); }
   }
 
   // QLoop page content

@@ -386,3 +386,68 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Fanned deck of project cards */
+.deck { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1.75rem 2rem; overflow: hidden; }
+.deck-side h2 { margin: .35rem 0 .25rem; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
+.deck-side .sub { margin-bottom: 1.1rem; }
+.deck-ctrl { display: flex; gap: .5rem; flex-wrap: wrap; }
+.shuffle {
+  cursor: pointer; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: inline-flex; align-items: center; gap: .4rem; padding: 0 .85rem; font-size: .8125rem; font-weight: 600; transition: scale .35s ease, background .2s;
+}
+.shuffle:hover { scale: 1.045; background: var(--soft); }
+.shuffle svg { width: 15px; height: 15px; }
+.deck-side .dots { justify-content: flex-start; margin-top: 1rem; }
+.deck-side .hint { margin: 1.1rem 0 0; font-size: .8125rem; color: var(--muted); line-height: 1.5; }
+.hand-wrap { position: relative; height: 560px; }
+.hand { position: absolute; left: 50%; top: 90px; width: 340px; height: 440px; margin-left: -170px; }
+.pcard {
+  position: absolute; inset: 0; perspective: 1400px; cursor: pointer; transform-origin: 50% 110%;
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+.pcard:focus-visible { outline: none; }
+.pcard:focus-visible .face { outline: 3px solid var(--link); outline-offset: 3px; }
+.pinner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.pcard.flipped .pinner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 8px 20px rgba(11, 31, 77, .10); transition: box-shadow .3s;
+}
+.pcard.on .face { box-shadow: 0 26px 50px rgba(11, 31, 77, .2); }
+.front { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.fband { height: 150px; flex: none; background: var(--bg); display: flex; align-items: center; justify-content: center; position: relative; }
+.fband .badge { position: absolute; left: 16px; top: 14px; }
+.fband .ibox { width: 68px; height: 68px; border-radius: 20px; }
+.fband .ibox svg { width: 32px; height: 32px; }
+.fbody { padding: 1.1rem 1.4rem 1.25rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.fbody h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; color: var(--ink); }
+.fbody .desc { margin: 0; font-size: .875rem; color: var(--body); line-height: 1.5; }
+.flip-hint { margin-top: auto; font-size: .8rem; font-weight: 600; color: var(--link); }
+.back {
+  transform: rotateY(180deg); background: var(--bg); color: var(--tile-ink); padding: 1.35rem 1.5rem; display: flex; flex-direction: column;
+  gap: .55rem; overflow-y: auto;
+}
+.back-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.back .meta { font-size: .75rem; font-weight: 600; color: var(--pk); }
+.turn { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tile-box); display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+.back h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.back .long { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--tile-body); }
+.back .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.back .tools span { background: var(--tile-box); border-radius: 999px; padding: 3px 10px; font-size: .75rem; }
+.back .cta { margin-top: auto; align-self: flex-start; font-size: .8rem; padding: .55rem 1rem; }
+@media (max-width: 760px) {
+  .deck { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: .25rem; }
+  .deck-side h2 { font-size: 1.3rem; }
+  .deck-side .hint { display: none; }
+  .hand-wrap { height: 470px; }
+  .hand { top: 60px; width: 270px; height: 380px; margin-left: -135px; }
+  .fband { height: 115px; }
+  .fbody h3 { font-size: 1.1rem; }
+  .back { padding: 1.1rem 1.2rem; }
+  .back .long { font-size: .8rem; }
+}
+
+/* Deck on wider screens, simple list with a pop-up on phones */
+@media (min-width: 761px) { #grid { display: none; } }
+@media (max-width: 760px) { .deck { display: none; } }
