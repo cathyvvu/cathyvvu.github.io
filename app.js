@@ -260,7 +260,7 @@
       return '<div class="pcard p-' + k + '" data-card="' + k + '" role="button" tabindex="0" aria-label="' + esc(t.name) + '"><div class="pinner">' +
         '<div class="face front"><div class="fband"><span class="badge">' + esc(t.badge) + '</span><span class="ibox">' + svg(p.icon) + '</span></div>' +
         '<div class="fbody"><span class="role">' + esc(t.role) + '</span><h3>' + esc(t.name) + '</h3><p class="desc">' + esc(t.desc) + '</p><span class="flip-hint">' + esc(L().readMore) + ' →</span></div></div>' +
-        '<div class="face back"><div class="back-top"><span class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</span><span class="turn" aria-hidden="true">↺</span></div>' +
+        '<div class="face face-back"><div class="back-top"><span class="meta">' + esc(t.role) + ' · ' + esc(t.when) + '</span><span class="turn" aria-hidden="true">↺</span></div>' +
         '<h3>' + esc(t.name) + '</h3><p class="long">' + esc(t.long) + '</p><div class="tools">' + p.tools[S.lang].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + link + '</div>' +
         '</div></div>';
     }).join('');
