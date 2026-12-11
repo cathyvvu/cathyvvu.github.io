@@ -36,7 +36,7 @@
     { key: 'spark', icon: 'brain', page: 'sparkcheck.html', link: 'https://github.com/mariabssadh1-droid/student-burnout-analysis', tools: { en: ['Python', 'scikit-learn', 'Data pipelines', 'MLOps'], fr: ['Python', 'scikit-learn', 'Pipelines de données', 'MLOps'] },
       en: { name: 'Spark Check', short: 'Spark Check', badge: 'Mental health', role: 'Data Engineer', when: 'Sept 2026 – Present', desc: 'Week-one surveys that flag students likely to struggle with depression by the end of term. Caught 97% of at-risk students, compared with 67% for today’s screening rule.', long: 'A week-one screener built on the Dartmouth StudentLife surveys that flags students likely to struggle with depressive symptoms by the end of term and ranks who to contact first. It caught 97% of at-risk students, compared with 67% for today’s screening rule. I built the data pipeline, and a seven-person MLOps team is now turning it into an app.', cta: 'Read the case study' },
       fr: { name: 'Spark Check', short: 'Spark Check', badge: 'Santé mentale', role: 'Ingénieure de données', when: 'sept. 2026 – aujourd’hui', desc: 'Des sondages de première semaine qui repèrent les étudiants susceptibles de vivre des symptômes dépressifs en fin de session. 97 % des étudiants à risque repérés, contre 67 % pour la règle de dépistage actuelle.', long: 'Un outil de dépistage de première semaine fondé sur les sondages StudentLife de Dartmouth, qui repère les étudiants susceptibles de vivre des symptômes dépressifs en fin de session et indique qui contacter en premier. Il a repéré 97 % des étudiants à risque, contre 67 % pour la règle de dépistage actuelle. J’ai construit le pipeline de données, et une équipe MLOps de sept personnes le transforme maintenant en application.', cta: 'Lire l’étude de cas' } },
-    { key: 'medlens', icon: 'pill', tools: { en: ['Deep learning', 'Computer vision', 'Patient access'], fr: ['Apprentissage profond', 'Vision par ordinateur', 'Accès des patients'] },
+    { key: 'medlens', icon: 'pill', page: 'medlens.html', tools: { en: ['Deep learning', 'Computer vision', 'Patient access'], fr: ['Apprentissage profond', 'Vision par ordinateur', 'Accès des patients'] },
       en: { name: 'MedLens', short: 'MedLens', badge: 'Newest', role: 'Individual Project', when: 'Nov 2026 – Present', desc: 'Identifies medications from a phone photo.', long: 'An at-home medication assistant. Patients take a photo of a pill, and an image recognition model identifies it and explains it in clear, accessible language.' },
       fr: { name: 'MedLens', short: 'MedLens', badge: 'Le plus récent', role: 'Projet individuel', when: 'nov. 2026 – aujourd’hui', desc: 'Identifie les médicaments à partir d’une photo prise avec un téléphone.', long: 'Un assistant de médication à domicile. Le patient photographie un comprimé, puis un modèle de reconnaissance d’images l’identifie et l’explique dans un langage clair et accessible.' } },
     { key: 'nobully', icon: 'chat', page: 'nobully.html', tools: { en: ['NLP', 'Python', 'Random forest', 'DistilBERT'], fr: ['TALN', 'Python', 'Forêt aléatoire', 'DistilBERT'] },
@@ -78,6 +78,12 @@
       s_s3: 'My role', s_t3: 'As data engineer, I built the pipeline that joined the five surveys into one row per student and kept the test set free of leaks.',
       s_s4: 'Results', s_t4: 'Caught 97% of at-risk students compared with 67% for today’s screening rule. With 38 students it is a pilot, not yet a validated tool.',
       s_skills: 'Python|scikit-learn|Data pipelines|Cross-validation|Logistic regression|Ridge regression|EDA', s_caption: 'Week-one depression scores strongly predict end-of-term scores, but two at-risk students were missed by today’s rule', s_alt: 'Scatter plot of week-one against end-of-term depression scores for 38 students, with at-risk students highlighted in yellow',
+      m_b1: '83.6% right when sure', m_b2: 'MGSC 673 · Individual', m_event: 'MGSC 673 Deep Learning, McGill',
+      m_s1: 'The problem', m_t1: 'At home it is easy to mix up pills that look alike, and a wrong pill can be dangerous. Not everyone can read a small label or ask someone nearby.',
+      m_s2: 'My solution', m_t2: 'Snap a photo and a ResNet-18 model names the closest matches, shows how sure it is and reads the answer aloud. Below 80% sure, it says to check with a pharmacist instead of guessing.',
+      m_s3: 'My role', m_t3: 'I built it end to end, fine-tuning ResNet-18 on the ePillID benchmark and training on blurry, dark and low-quality photos so it works on real phone pictures.',
+      m_s4: 'Results', m_t4: 'On 425 photos it never saw, it was right 49.4% of the time on the first guess and 70.8% in its top three. When at least 80% sure, it was right 83.6% of the time.',
+      m_skills: 'Deep learning|Computer vision|ResNet-18|Data augmentation', m_alt: 'MedLens demo walkthrough showing a pill photo, its closest matches and how sure the model is',
       n_tag: 'Flags hurtful messages before they spread, so moderators can act first.', n_b1: '94.5% of bullying caught', n_b2: 'INSY 669 · Group 18', n_event: 'INSY 669 Text Analytics, McGill',
       n_s1: 'The problem', n_t1: 'About 1 in 4 Canadian youth were cyberbullied in the past year, and platforms still rely on people to report and read messages by hand.',
       n_s2: 'Our solution', n_t2: 'Two models trained on 44,378 tweets. One flags bullying and ranks it by risk so moderators see the worst first. The other names who is targeted.',
@@ -107,6 +113,12 @@
       s_s3: 'Mon rôle', s_t3: 'En tant qu’ingénieure de données, j’ai construit le pipeline qui regroupe les cinq sondages en une ligne par étudiant, sans fuite vers le jeu de test.',
       s_s4: 'Résultats', s_t4: 'Le modèle a repéré 97 % des étudiants à risque, contre 67 % pour la règle actuelle. Avec 38 étudiants, il s’agit d’une étude pilote, pas encore d’un outil validé.',
       s_skills: 'Python|scikit-learn|Pipelines de données|Validation croisée|Régression logistique|Régression ridge|Analyse exploratoire', s_caption: 'Le score de dépression de la première semaine prédit fortement celui de fin de session, mais la règle actuelle a manqué deux étudiants à risque', s_alt: 'Nuage de points des scores de dépression de la première semaine et de fin de session pour 38 étudiants, les étudiants à risque en jaune',
+      m_b1: '83,6 % de bonnes réponses quand il est sûr', m_b2: 'MGSC 673 · Individuel', m_event: 'MGSC 673 Apprentissage profond, McGill',
+      m_s1: 'Le problème', m_t1: 'À la maison, il est facile de confondre des comprimés qui se ressemblent, et une erreur peut être dangereuse. Tout le monde ne peut pas lire une petite étiquette ni demander de l’aide.',
+      m_s2: 'Ma solution', m_t2: 'On prend une photo et un modèle ResNet-18 nomme les comprimés les plus proches, indique son degré de certitude et lit la réponse à voix haute. Sous 80 % de certitude, il conseille de vérifier auprès d’un pharmacien au lieu de deviner.',
+      m_s3: 'Mon rôle', m_t3: 'Je l’ai construit de bout en bout, en ajustant ResNet-18 sur le jeu de référence ePillID et en l’entraînant sur des photos floues, sombres et de faible qualité pour qu’il fonctionne avec de vraies photos de téléphone.',
+      m_s4: 'Résultats', m_t4: 'Sur 425 photos jamais vues, il avait raison 49,4 % du temps au premier essai et 70,8 % dans ses trois premiers choix. Quand il était sûr à au moins 80 %, il avait raison 83,6 % du temps.',
+      m_skills: 'Apprentissage profond|Vision par ordinateur|ResNet-18|Augmentation des données', m_alt: 'Démo de MedLens montrant la photo d’un comprimé, les comprimés les plus proches et le degré de certitude du modèle',
       n_tag: 'Repère les messages blessants avant qu’ils ne se propagent, pour que les modérateurs agissent en premier.', n_b1: '94,5 % des cas repérés', n_b2: 'INSY 669 · Groupe 18', n_event: 'INSY 669 Analyse de texte, McGill',
       n_s1: 'Le problème', n_t1: 'Environ 1 jeune Canadien sur 4 a été victime de cyberintimidation au cours de la dernière année, et les plateformes comptent encore sur des signalements et des lectures à la main.',
       n_s2: 'Notre solution', n_t2: 'Deux modèles entraînés sur 44 378 tweets. Le premier repère l’intimidation et la classe par niveau de risque pour que les modérateurs voient d’abord les pires cas. Le second indique qui est ciblé.',
@@ -441,7 +453,7 @@
   // Case study pages (QLoop, NoBully)
   function renderCase() {
     var more = document.getElementById('more'); if (!more) return;
-    var key = document.body.dataset.case || 'qloop', pre = { qloop: 'q_', nobully: 'n_', spark: 's_' }[key];
+    var key = document.body.dataset.case || 'qloop', pre = { qloop: 'q_', nobully: 'n_', spark: 's_', medlens: 'm_' }[key];
     var keys = FEATURED.filter(function (k) { return k !== key; });
     more.querySelector('.strip').innerHTML = keys.map(function (k) { return featTile(byKey(k), 'a'); }).join('');
     carousel(more, keys, { per: 3 });
@@ -450,7 +462,9 @@
     ['qRole', 'qRole2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = q.role; });
     ['qWhen', 'qWhen2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = q.when; });
     var t = document.getElementById('caseTitle'); if (t) t.textContent = q.name;
-    var img = document.getElementById('demoImg'); if (img) img.alt = L()[pre + 'alt'];
+    var img = document.getElementById('demoImg'); if (img) { if (img.tagName === 'VIDEO') img.setAttribute('aria-label', L()[pre + 'alt']); else img.alt = L()[pre + 'alt']; }
+    // Keep the demo still for people who turn off motion
+    if (img && img.tagName === 'VIDEO' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { img.removeAttribute('autoplay'); img.pause(); }
   }
 
   // Easy read: one plain page with everything on it, built so screen readers can move by heading, list and landmark
