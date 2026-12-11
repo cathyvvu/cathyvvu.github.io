@@ -168,6 +168,7 @@
     document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
     var foot = document.getElementById('foot'); if (foot) foot.hidden = name !== 'about';
     if (push) history.replaceState(null, '', name === 'projects' ? '#projects' : '#about');
+    if (typeof fitScreen === 'function') fitScreen();
   }
 
   // Carousel that steps one tile at a time
@@ -404,7 +405,13 @@
   // Easy read: one plain page with everything on it, built so screen readers can move by heading, list and landmark
   var easyWas = false;
   function renderEasy() {
-    var box = document.getElementById('easy'), wrap = document.querySelector('.wrap'); if (!box || !document.getElementById('view-about')) return;
+    var bar = document.getElementById('easyBar');
+    if (!document.getElementById('view-about')) {
+      if (S.easy && !bar) { bar = document.createElement('div'); bar.id = 'easyBar'; bar.className = 'easy-bar'; document.body.insertBefore(bar, document.body.firstChild); }
+      if (bar) { bar.hidden = !S.easy; bar.innerHTML = S.easy ? '<a href="index.html">' + esc(L().back.replace('← ', '')) + '</a><button class="easy-link" data-easy-off>' + esc(L().easyOff) + '</button>' : ''; }
+      return;
+    }
+    var box = document.getElementById('easy'), wrap = document.querySelector('.wrap'); if (!box) return;
     box.hidden = !S.easy; if (wrap) wrap.hidden = S.easy;
     if (!S.easy) { box.innerHTML = ''; easyWas = false; return; }
     var l = L(), sec = function (id, t) { return '<h2 id="' + id + '" tabindex="-1">' + esc(t) + '</h2>'; };
@@ -430,7 +437,20 @@
     if (e.target.closest('[data-easy-off]')) { S.easy = false; save(); applySettings(); window.scrollTo(0, 0); }
     if (e.target.closest('[data-easy-lang]')) { S.lang = S.lang === 'en' ? 'fr' : 'en'; save(); applySettings(); }
   });
-  function renderAll() { renderHome(); renderCase(); renderEasy(); }
+  // Keep every page on one screen on computers: shrink the layout to fit the window if needed.
+  // Easy read, phones and enlarged text are left to scroll normally.
+  function fitScreen() {
+    var w = document.querySelector('.wrap'); if (!w) return;
+    w.style.zoom = '';
+    if (S.easy || S.zoom > 100 || window.matchMedia('(max-width: 760px)').matches) return;
+    var h = w.getBoundingClientRect().height + (parseFloat(getComputedStyle(document.body).marginTop) || 0);
+    var room = innerHeight - 4;
+    if (h > room) w.style.zoom = Math.max(.6, Math.floor(room / h * 1000) / 1000);
+  }
+  window.addEventListener('resize', fitScreen);
+  window.addEventListener('load', fitScreen);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
+  function renderAll() { renderHome(); renderCase(); renderEasy(); fitScreen(); }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });

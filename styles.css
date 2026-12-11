@@ -559,3 +559,33 @@ html.easy main.p-qloop .skills { gap: .3rem 0; } html.easy main.p-qloop .skills 
 .feat.mini strong { min-height: 0; font-size: .86rem; line-height: 1.25; color: var(--ink); }
 .mini-more { margin-top: auto; font-size: .72rem; font-weight: 600; color: var(--link); }
 @media (max-width: 760px) { .feat.mini { --per: 2; } }
+
+/* Plain top bar on the case study page in easy read */
+.easy-bar { display: flex; justify-content: space-between; align-items: center; max-width: 47rem; margin: 0 auto; padding: 1.25rem 1rem; border-bottom: 2px solid #111827; font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 1.05rem; }
+.easy-bar[hidden] { display: none; }
+.easy-bar a { color: #0a58a5; text-decoration: underline; text-underline-offset: 3px; }
+html.easy .top, html.easy .tabs-slot, html.easy main.p-qloop .back, html.easy .foot .pills, html.easy .hero-badges { display: none; }
+
+/* Tighter spacing on computers so each page fits on one screen */
+@media (min-width: 761px) {
+  .wrap { padding: 1.25rem 2.5rem 1rem; }
+  .top { margin-bottom: 1rem; }
+  .bento, .col { gap: .8rem; }
+  .tile { padding: 1.1rem 1.25rem; }
+  .profile { padding: 1rem 1.25rem; }
+  .bio { padding: 1.35rem 1.6rem; }
+  .bio .hi { font-size: 1.9rem; }
+  .bio p { margin-top: .55rem; line-height: 1.5; }
+  .tl-tile { padding: 1.3rem 1.5rem; }
+  .timeline { gap: .6rem; margin-top: .9rem; }
+  .node { width: 42px; height: 42px; border-radius: 14px; }
+  .timeline::before { left: 20px; }
+  .scard { padding: .45rem .8rem; }
+  .foot { margin-top: 1rem; padding-top: .9rem; }
+  .strip-profile { margin-bottom: .8rem; padding: .8rem 1.25rem; }
+  .deck { padding: 1.1rem 1.5rem 1rem; }
+  .hand-wrap { height: 440px; }
+  .case { gap: .8rem; margin-top: .8rem; }
+  .secs { gap: .8rem; }
+  .more-head { margin-top: 1rem; }
+}
