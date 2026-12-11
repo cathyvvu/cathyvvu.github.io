@@ -618,3 +618,19 @@ main .hero { background: var(--card); border: 1px solid var(--line); }
 main .hero .ibox { background: var(--bg); }
 main .hero .badge { background: var(--bg); }
 .demo:has(video) { justify-content: center; }
+
+/* Enlarge button on case page demos */
+.demo { position: relative; }
+.enlarge { position: absolute; top: 1.15rem; right: 1.15rem; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 4px 12px rgba(11, 31, 77, .12); transition: scale .3s ease; z-index: 2; }
+.enlarge:hover { scale: 1.1; }
+.enlarge svg { width: 16px; height: 16px; }
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(8, 15, 35, .82); display: flex; align-items: center; justify-content: center; padding: 3.5rem 2rem 2rem; animation: lbIn .25s ease; }
+.lightbox[hidden] { display: none; }
+.lb-body { max-width: min(1400px, 100%); max-height: 100%; display: flex; align-items: center; justify-content: center; }
+.lb-body img, .lb-body video { max-width: 100%; max-height: calc(100vh - 5.5rem); width: auto; height: auto; border-radius: 14px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); display: block; animation: lbZoom .3s cubic-bezier(.2, .8, .3, 1); }
+.lb-close { position: absolute; top: 1rem; right: 1.25rem; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; color: #0b1f4d; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+html.lb-open { overflow: hidden; }
+@keyframes lbIn { from { opacity: 0; } }
+@keyframes lbZoom { from { transform: scale(.92); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lightbox, .lb-body img, .lb-body video { animation: none; } }
+html.easy .enlarge { display: none; }

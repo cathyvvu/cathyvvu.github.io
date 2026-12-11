@@ -70,7 +70,7 @@
       exp: 'Experience and Education', hl: 'Highlighted projects', seeAll: 'See all', openTile: 'Open →', connect: 'Let’s connect',
       connectSub: 'Open to coffee chats, collaborations, and Summer 2027 internships.', email: 'Email', a11y: 'Accessibility', reset: 'Reset',
       dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read', easyOff: 'Turn off easy read', onPage: 'On this page', aboutMe: 'About me', skillsH: 'Skills and interests', contactH: 'Contact', toolsL: 'Tools', interestsL: 'Interests', openLine: 'I am open to Summer 2027 internships.', otherLang: 'Français', newTab: 'opens in a new tab', skip: 'Skip to main content', placeL: 'Where', viewLink: 'Read the case study', repoLink: 'View the code repository',
-      themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
+      themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', enlarge: 'Enlarge the demo', slide: 'Go to slide',
       back: '← Back to projects', allProjects: '← All projects', readMore: 'Read more', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
       s_tag: 'Using data to spot depressive symptoms before the spark fades.', s_b1: '97% of at-risk students caught', s_b2: 'INSY 674 · Group 1', s_event: 'INSY 674, McGill', s_repo: 'View repository',
       s_s1: 'The problem', s_t1: '37% of US college students report moderate or severe depression, but support usually starts only once a student asks for help.',
@@ -105,7 +105,7 @@
       exp: 'Expérience et formation', hl: 'Projets en vedette', seeAll: 'Tout voir', openTile: 'Ouvrir →', connect: 'Restons en contact',
       connectSub: 'Ouverte aux cafés-rencontres, aux collaborations et aux stages de l’été 2027.', email: 'Courriel', a11y: 'Accessibilité', reset: 'Réinitialiser',
       dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile', easyOff: 'Désactiver la lecture facile', onPage: 'Sur cette page', aboutMe: 'À propos de moi', skillsH: 'Compétences et intérêts', contactH: 'Contact', toolsL: 'Outils', interestsL: 'Intérêts', openLine: 'Je suis disponible pour un stage à l’été 2027.', otherLang: 'English', newTab: 's’ouvre dans un nouvel onglet', skip: 'Passer au contenu principal', placeL: 'Où', viewLink: 'Lire l’étude de cas', repoLink: 'Voir le dépôt',
-      themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
+      themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', enlarge: 'Agrandir la démo', slide: 'Aller à la diapositive',
       back: '← Retour aux projets', allProjects: '← Tous les projets', readMore: 'En savoir plus', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
       s_tag: 'Utiliser les données pour repérer les symptômes dépressifs avant que l’étincelle ne s’éteigne.', s_b1: '97 % des étudiants à risque repérés', s_b2: 'INSY 674 · Groupe 1', s_event: 'INSY 674, McGill', s_repo: 'Voir le dépôt',
       s_s1: 'Le problème', s_t1: '37 % des étudiants universitaires américains déclarent une dépression modérée ou grave, mais le soutien ne commence souvent qu’une fois que l’étudiant demande de l’aide.',
@@ -515,11 +515,43 @@
   window.addEventListener('resize', fitScreen);
   window.addEventListener('load', fitScreen);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
-  function renderAll() { renderHome(); renderCase(); renderEasy(); fitScreen(); glideTabs(); }
+
+  // Click a case page demo to see it large, close with the button, the backdrop or Escape
+  function setupLightbox() {
+    var fig = document.querySelector('.demo'); if (!fig) return;
+    var media = fig.querySelector('img, video'); if (!media) return;
+    var btn = document.createElement('button'); btn.className = 'enlarge'; btn.type = 'button';
+    btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    fig.appendChild(btn);
+    var box = document.createElement('div'); box.className = 'lightbox'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<button class="lb-close" type="button">×</button><div class="lb-body"></div>';
+    document.body.appendChild(box);
+    var body = box.querySelector('.lb-body'), closeBtn = box.querySelector('.lb-close'), big = null;
+    function label() { btn.setAttribute('aria-label', L().enlarge); closeBtn.setAttribute('aria-label', L().close); box.setAttribute('aria-label', L().enlarge); }
+    function open() {
+      label(); big = media.cloneNode(true); big.removeAttribute('id'); big.removeAttribute('width'); big.removeAttribute('height');
+      if (media.tagName === 'VIDEO') { media.pause(); big.currentTime = media.currentTime; big.muted = true; big.controls = true; if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) big.play().catch(function () {}); }
+      body.innerHTML = ''; body.appendChild(big); box.hidden = false; document.documentElement.classList.add('lb-open'); closeBtn.focus();
+    }
+    function close() {
+      if (box.hidden) return;
+      if (big && big.tagName === 'VIDEO') { media.currentTime = big.currentTime; if (media.hasAttribute('autoplay')) media.play().catch(function () {}); }
+      box.hidden = true; body.innerHTML = ''; big = null; document.documentElement.classList.remove('lb-open'); btn.focus();
+    }
+    btn.addEventListener('click', open);
+    // A picture opens on click too, a video keeps its own play controls
+    if (media.tagName === 'IMG') { media.style.cursor = 'zoom-in'; media.addEventListener('click', open); }
+    box.addEventListener('click', function (e) { if (e.target === box || e.target === body) close(); });
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    label();
+  }
+  function renderAll() { var eb = document.querySelector('.enlarge'); if (eb) eb.setAttribute('aria-label', L().enlarge); renderHome(); renderCase(); renderEasy(); fitScreen(); glideTabs(); }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });
-    setupHeader(); setupHome(); applySettings();
+    setupHeader(); setupHome(); setupLightbox(); applySettings();
   });
   // Apply colours before first paint to avoid a flash
   root.setAttribute('data-theme', S.theme); root.setAttribute('data-font', S.font); root.style.fontSize = S.zoom + '%'; root.classList.toggle('bw', S.bw); root.classList.toggle('easy', S.easy);
