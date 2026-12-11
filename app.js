@@ -324,6 +324,8 @@
     var wide = Math.min(330, box / 3.4);
     D.order.forEach(function (k, i) {
       var el = hand.querySelector('[data-card="' + k + '"]'), on = k === D.sel, m = i - si;
+      // Cards may not be drawn yet when the page opens straight on Projects
+      if (!el) return;
       if (m > n / 2) m -= n; if (m < -n / 2) m += n;
       var a = Math.abs(m);
       el.style.transform = 'translateX(' + (m * wide) + 'px) scale(' + (a === 0 ? 1 : a === 1 ? .84 : .7) + ')';
