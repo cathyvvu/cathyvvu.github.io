@@ -258,8 +258,9 @@
 
   function featTile(p, tag) {
     var t = T(p);
-    var inner = '<span class="feat-top"><span class="ibox">' + svg(p.icon) + '</span><span aria-hidden="true">→</span></span>' +
-      '<span class="feat-bottom"><span class="badge">' + esc(t.badge) + '</span><strong>' + esc(t.short) + '</strong>' + (tag === 'a' ? '<small>' + esc(t.desc) + '</small>' : '') + '</span>';
+    // Badge sits beside the icon so the short More projects cards never overlap
+    var inner = '<span class="feat-top"><span class="ibox">' + svg(p.icon) + '</span><span class="badge">' + esc(t.badge) + '</span><span class="arr" aria-hidden="true">→</span></span>' +
+      '<span class="feat-bottom"><strong>' + esc(t.short) + '</strong>' + (tag === 'a' ? '<small>' + esc(t.desc) + '</small>' : '') + '</span>';
     if (tag === 'a') return '<a class="feat p-' + p.key + '" href="index.html?p=' + p.key + '#projects">' + inner + '</a>';
     // Highlighted projects use small portrait cards like the project deck
     inner = '<span class="mini-band"><span class="ibox">' + svg(p.icon) + '</span></span>' +

@@ -634,3 +634,11 @@ html.lb-open { overflow: hidden; }
 @keyframes lbZoom { from { transform: scale(.92); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lightbox, .lb-body img, .lb-body video { animation: none; } }
 html.easy .enlarge { display: none; }
+
+/* More projects cards, icon and badge on one row */
+.feat-top { align-items: center; gap: 10px; }
+.feat-top .badge { background: var(--tile-box); }
+.feat-top .arr { margin-left: auto; align-self: flex-start; }
+.feat-bottom strong { min-height: 0; }
+.feat-top .badge { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.feat-top .ibox { flex: none; }
