@@ -548,7 +548,15 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     label();
   }
-  function renderAll() { var eb = document.querySelector('.enlarge'); if (eb) eb.setAttribute('aria-label', L().enlarge); renderHome(); renderCase(); renderEasy(); fitScreen(); glideTabs(); }
+  function renderAll() { var eb = document.querySelector('.enlarge'); if (eb) eb.setAttribute('aria-label', L().enlarge); sortSwitches(); renderHome(); renderCase(); renderEasy(); fitScreen(); glideTabs(); }
+  // Keep the menu switches in alphabetical order in either language
+  function sortSwitches() {
+    var rows = [].slice.call(document.querySelectorAll('#menu .switch-row')); if (rows.length < 2) return;
+    var after = rows[0].previousElementSibling, parent = rows[0].parentNode;
+    var name = function (r) { var l = r.querySelector('[data-i18n]'); return (l ? l.textContent : r.textContent).trim(); };
+    rows.sort(function (a, b) { return name(a).localeCompare(name(b), S.lang); });
+    rows.forEach(function (r) { parent.insertBefore(r, after ? after.nextSibling : parent.firstChild); after = r; });
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });
