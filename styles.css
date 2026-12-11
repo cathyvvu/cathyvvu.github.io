@@ -611,3 +611,8 @@ html.easy .demo { padding: 0; }
 .tabs .tab[aria-selected="true"] { background: transparent; color: #fff; }
 a.tab:hover { text-decoration: none; }
 .feat small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Case page header, white card with the colour kept in the icon */
+main .hero { background: var(--card); border: 1px solid var(--line); }
+main .hero .ibox { background: var(--bg); }
+main .hero .badge { background: var(--bg); }
