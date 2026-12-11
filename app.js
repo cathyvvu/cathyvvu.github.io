@@ -33,15 +33,15 @@
     { key: 'kyc', icon: 'doc', tools: { en: ['Power BI', 'LLMs', 'OCR', 'Client work'], fr: ['Power BI', 'LLM', 'OCR', 'Travail client'] },
       en: { name: 'Maples KYC Capstone', short: 'Maples KYC Capstone', badge: 'Capstone', role: 'Co-Lead & UI Designer', when: 'Sept 2026 – Present', desc: 'AI pipeline for KYC documents with a Power BI dashboard.', long: 'Capstone with Maples Group building an OCR, LLM and agentic pipeline that extracts KYC documents for compliance teams. I co-lead the team, design the Power BI review dashboard and lead client presentations and usability testing.' },
       fr: { name: 'Projet de synthèse KYC avec Maples', short: 'Projet de synthèse KYC', badge: 'Projet de synthèse', role: 'Co-responsable et designer UI', when: 'sept. 2026 – aujourd’hui', desc: 'Pipeline d’IA pour les documents KYC avec un tableau de bord Power BI.', long: 'Projet de synthèse avec Maples Group, qui consiste à bâtir un pipeline d’OCR, de LLM et d’agents pour extraire les documents KYC destinés aux équipes de conformité. Je codirige l’équipe, je conçois le tableau de bord de révision Power BI et je mène les présentations au client et les tests d’utilisabilité.' } },
-    { key: 'spark', icon: 'brain', link: 'https://github.com/mariabssadh1-droid/student-burnout-analysis', tools: { en: ['Python', 'ML', 'MLOps'], fr: ['Python', 'Apprentissage automatique', 'MLOps'] },
-      en: { name: 'Spark Check', short: 'Spark Check', badge: 'Mental health', role: 'Data Pipeline Owner', when: 'Sept 2026 – Present', desc: 'Predicting student depression from start-of-term surveys.', long: 'A machine learning pipeline on the Dartmouth StudentLife dataset that predicts end-of-term depression from start-of-term surveys, now being turned into an app by a seven-person MLOps team. I own the data pipeline.', cta: 'View repository' },
-      fr: { name: 'Spark Check', short: 'Spark Check', badge: 'Santé mentale', role: 'Responsable du pipeline de données', when: 'sept. 2026 – aujourd’hui', desc: 'Prédire la dépression étudiante à partir de sondages de début de session.', long: 'Un pipeline d’apprentissage automatique basé sur le jeu de données StudentLife de Dartmouth, qui prédit la dépression en fin de session à partir de sondages remplis en début de session. Une équipe MLOps de sept personnes le transforme maintenant en application. Je suis responsable du pipeline de données.', cta: 'Voir le dépôt' } },
+    { key: 'spark', icon: 'brain', page: 'sparkcheck.html', link: 'https://github.com/mariabssadh1-droid/student-burnout-analysis', tools: { en: ['Python', 'scikit-learn', 'Data pipelines', 'MLOps'], fr: ['Python', 'scikit-learn', 'Pipelines de données', 'MLOps'] },
+      en: { name: 'Spark Check', short: 'Spark Check', badge: 'Mental health', role: 'Data Engineer', when: 'Sept 2026 – Present', desc: 'Week-one surveys that flag students likely to struggle with depression by the end of term. Caught 97% of at-risk students, compared with 67% for today’s screening rule.', long: 'A week-one screener built on the Dartmouth StudentLife surveys that flags students likely to struggle with depressive symptoms by the end of term and ranks who to contact first. It caught 97% of at-risk students, compared with 67% for today’s screening rule. I built the data pipeline, and a seven-person MLOps team is now turning it into an app.', cta: 'Read the case study' },
+      fr: { name: 'Spark Check', short: 'Spark Check', badge: 'Santé mentale', role: 'Ingénieure de données', when: 'sept. 2026 – aujourd’hui', desc: 'Des sondages de première semaine qui repèrent les étudiants susceptibles de vivre des symptômes dépressifs en fin de session. 97 % des étudiants à risque repérés, contre 67 % pour la règle de dépistage actuelle.', long: 'Un outil de dépistage de première semaine fondé sur les sondages StudentLife de Dartmouth, qui repère les étudiants susceptibles de vivre des symptômes dépressifs en fin de session et indique qui contacter en premier. Il a repéré 97 % des étudiants à risque, contre 67 % pour la règle de dépistage actuelle. J’ai construit le pipeline de données, et une équipe MLOps de sept personnes le transforme maintenant en application.', cta: 'Lire l’étude de cas' } },
     { key: 'medlens', icon: 'pill', tools: { en: ['Deep learning', 'Computer vision', 'Patient access'], fr: ['Apprentissage profond', 'Vision par ordinateur', 'Accès des patients'] },
       en: { name: 'MedLens', short: 'MedLens', badge: 'Newest', role: 'Individual Project', when: 'Nov 2026 – Present', desc: 'Identifies medications from a phone photo.', long: 'An at-home medication assistant. Patients take a photo of a pill, and an image recognition model identifies it and explains it in clear, accessible language.' },
       fr: { name: 'MedLens', short: 'MedLens', badge: 'Le plus récent', role: 'Projet individuel', when: 'nov. 2026 – aujourd’hui', desc: 'Identifie les médicaments à partir d’une photo prise avec un téléphone.', long: 'Un assistant de médication à domicile. Le patient photographie un comprimé, puis un modèle de reconnaissance d’images l’identifie et l’explique dans un langage clair et accessible.' } },
-    { key: 'nobully', icon: 'chat', tools: { en: ['NLP', 'Python', 'Text analytics'], fr: ['TALN', 'Python', 'Analyse de texte'] },
-      en: { name: 'NoBully', short: 'NoBully', badge: 'NLP', role: 'Data Analyst', when: 'Nov 2026', desc: 'NLP model that flags cyberbullying in online posts.', long: 'A text analytics tool that estimates how likely an online post is to be cyberbullying. I built the model classifying bullying type, compared text representations and led the error analysis.' },
-      fr: { name: 'NoBully', short: 'NoBully', badge: 'TALN', role: 'Analyste de données', when: 'nov. 2026', desc: 'Modèle de TALN qui signale la cyberintimidation dans les publications en ligne.', long: 'Un outil d’analyse de texte qui estime la probabilité qu’une publication en ligne relève de la cyberintimidation. J’ai construit le modèle qui classe le type d’intimidation, comparé différentes représentations du texte et dirigé l’analyse des erreurs.' } },
+    { key: 'nobully', icon: 'chat', page: 'nobully.html', tools: { en: ['NLP', 'Python', 'Random forest', 'DistilBERT'], fr: ['TALN', 'Python', 'Forêt aléatoire', 'DistilBERT'] },
+      en: { name: 'NoBully · Cyberbullying Detection', short: 'NoBully', badge: 'NLP', role: 'Data Analyst', when: 'Nov 2026', desc: 'NLP model that flags cyberbullying and ranks it by risk. Caught 94.5% of bullying, compared with 26% for keyword filters.', long: 'A text analytics tool that flags cyberbullying in online messages, gives each one a low, medium or high risk level so moderators see the worst first, and names the group being targeted. It caught 94.5% of bullying compared with 26% for keyword filters. As the data analyst, I built the model that classifies who is targeted, compared text representations and led the error analysis.', cta: 'Read the case study' },
+      fr: { name: 'NoBully · Détection de la cyberintimidation', short: 'NoBully', badge: 'TALN', role: 'Analyste de données', when: 'nov. 2026', desc: 'Modèle de TALN qui détecte la cyberintimidation et la classe par niveau de risque. Il repère 94,5 % des cas, contre 26 % pour les filtres de mots-clés.', long: 'Un outil d’analyse de texte qui détecte la cyberintimidation dans les messages en ligne, attribue à chacun un niveau de risque faible, moyen ou élevé pour que les modérateurs voient d’abord les pires cas, et indique le groupe ciblé. Il repère 94,5 % des cas, contre 26 % pour les filtres de mots-clés. En tant qu’analyste de données, j’ai construit le modèle qui identifie le groupe ciblé, comparé différentes représentations du texte et dirigé l’analyse des erreurs.', cta: 'Lire l’étude de cas' } },
     { key: 'stream', icon: 'pulse', tools: { en: ['Kafka', 'Spark', 'Databricks'], fr: ['Kafka', 'Spark', 'Databricks'] },
       en: { name: 'Healthcare Access Streaming', short: 'Access Streaming', badge: 'Data engineering', role: 'Individual Project', when: 'Nov 2026', desc: 'Simulated healthcare-access events streamed from Kafka into Spark on Databricks.', long: 'Simulated walk-in clinic availability events streamed through Kafka on Confluent Cloud with a custom Avro schema, then processed in Spark on Databricks for batch and streaming analysis.' },
       fr: { name: 'Flux de données sur l’accès aux soins', short: 'Flux d’accès aux soins', badge: 'Ingénierie des données', role: 'Projet individuel', when: 'nov. 2026', desc: 'Événements simulés d’accès aux soins transmis de Kafka vers Spark sur Databricks.', long: 'Des événements simulés sur la disponibilité des cliniques sans rendez-vous, transmis en continu par Kafka sur Confluent Cloud avec un schéma Avro personnalisé, puis traités dans Spark sur Databricks pour une analyse par lots et en continu.' } }
@@ -72,13 +72,25 @@
       dark: 'Dark mode', bw: 'Black and white', size: 'Text size', smaller: 'Smaller text', bigger: 'Bigger text', font: 'Font', lang: 'Language', easy: 'Easy read', easyOff: 'Turn off easy read', onPage: 'On this page', aboutMe: 'About me', skillsH: 'Skills and interests', contactH: 'Contact', toolsL: 'Tools', interestsL: 'Interests', openLine: 'I am open to Summer 2027 internships.', otherLang: 'Français', newTab: 'opens in a new tab', skip: 'Skip to main content', placeL: 'Where', viewLink: 'Read the case study', repoLink: 'View the code repository',
       themeBtn: 'Switch light or dark mode', prev: 'Previous projects', next: 'Next projects', close: 'Close', slide: 'Go to slide',
       back: '← Back to projects', allProjects: '← All projects', readMore: 'Read more', flipHint: 'Tap to flip', shuffle: 'Shuffle', deckHint: 'Click a card to pull it up, then click it again to flip it over.', more: 'More projects', skills: 'Skills used', role: 'Role', event: 'Event', timeline: 'Timeline', statusK: 'Status',
-      q_tag: 'Keeping every waiting patient in the loop.', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
+      s_tag: 'Using data to spot depressive symptoms before the spark fades.', s_b1: '97% of at-risk students caught', s_b2: 'INSY 674 · Group 1', s_event: 'INSY 674, McGill', s_repo: 'View repository',
+      s_s1: 'The problem', s_t1: '37% of US college students report moderate or severe depressive symptoms (Healthy Minds Study, 2024–2025), yet support usually starts only once a student asks, and by then they are often already struggling.',
+      s_s2: 'Our solution', s_t2: 'A week-one screener built from five standard surveys on depression, loneliness, flourishing, stress and neuroticism. One model flags who is likely to be at risk by the end of term, and a second predicts their end-of-term score so counsellors know who to contact first.',
+      s_s3: 'My role', s_t3: 'As the team’s data engineer, I built the pipeline that matched the five surveys into one row per student, filled missing values inside cross-validation so the test set never leaked, and set up the train and test split.',
+      s_s4: 'Results', s_t4: 'Logistic regression caught 97% of at-risk students compared with 67% for today’s PHQ-9 ≥ 10 rule. Ridge regression predicted end-of-term scores with 49% less error than guessing the average. With 38 students it is a pilot, not yet a validated screening tool.',
+      s_skills: 'Python|scikit-learn|Data pipelines|Cross-validation|Logistic regression|Ridge regression|EDA', s_caption: 'Week-one depression scores strongly predict end-of-term scores, but two at-risk students were missed by today’s rule', s_alt: 'Scatter plot of week-one against end-of-term depression scores for 38 students, with at-risk students highlighted in yellow',
+      n_tag: 'Flags hurtful messages before they spread, so moderators can act first.', n_b1: '94.5% of bullying caught', n_b2: 'INSY 669 · Group 18', n_event: 'INSY 669 Text Analytics, McGill',
+      n_s1: 'The problem', n_t1: 'About 1 in 4 Canadian youth aged 12 to 17 were cyberbullied in the past year (Statistics Canada, 2019 data). Platforms rely on users to report messages and on moderators to read them by hand.',
+      n_s2: 'Our solution', n_t2: 'Two models trained on 44,378 cleaned tweets. One decides whether a message is bullying and gives it a low, medium or high risk level, so moderators see the worst first. The other names who is targeted, such as age, gender, ethnicity or religion.',
+      n_s3: 'My role', n_t3: 'As the team’s data analyst, I built the model that classifies who is targeted, compared text representations and led the error analysis. Reading context with DistilBERT fixed 55% of the random forest’s mistakes.',
+      n_s4: 'Results', n_t4: 'Caught 94.5% of bullying compared with 26% for keyword filters, and 95% of the high-risk queue was real bullying. Retraining on 3,750 posts from a new platform cut moderator review by about a third.',
+      n_skills: 'Python|NLP|TF-IDF|Random forest|DistilBERT|LDA topic modelling|Error analysis', n_caption: 'NoBully demo, a simulated game chat with NoBully moderating live', n_alt: 'Screenshot of the NoBully demo with a player chat on the left and a moderator review queue on the right',
+      q_tag: 'Keeping every patient in the loop in the Emergency Department.', q_caption: 'The QLoop station, vitals in about a minute plus a check-in on how the patient feels', q_alt: 'Illustration of a patient on the waiting-room bench using the QLoop station, with heart rate, oxygen and blood pressure sent to the nurse', q_award: '$200 Innovation Award', q_adv: 'Advanced to next stage', q_event: 'Scope-AI-Thon, acute deterioration',
       q_status: 'Coding the prototype', q_cta: 'See all projects',
-      q_s1: 'The problem', q_t1: 'After triage, ED patients can wait a long time between reassessments, so a patient who is getting worse can go unnoticed.',
-      q_s2: 'Our solution', q_t2: 'A self-service vitals station beside the waiting-room bench. Patients check their vitals while they wait, and AI flags worrying changes to the triage nurse.',
+      q_s1: 'The problem', q_t1: 'Quebec ER stays have a median of 5 h 12 min, and 1 in 3 medium-to-high acuity patients worsen in a vital sign within 4 hours. Guidelines say a CTAS 4 patient should be rechecked every 60 minutes, but in a crowded waiting room quiet patients get missed.',
+      q_s2: 'Our solution', q_t2: 'A self-service station beside the waiting-room bench takes vitals in about a minute, and a chat in the patient’s own language asks how they feel. Four AI layers (adapted NEWS2 rules, risk and timing, text analytics and a visit summary) flag worsening patients to the nurse and set each next recheck.',
       q_s3: 'My role', q_t3: 'I used my CHEO Emergency Department experience to shape the clinical workflow, target patients (CTAS 3 to 5) and privacy under Quebec law.',
       q_s4: 'Outcome', q_t4: 'Won the $200 Innovation Award and advanced to the next stage, where we are now coding the prototype.',
-      q_skills: 'Healthcare AI|Clinical workflows|Triage (CTAS)|Quebec privacy law|Cost analysis'
+      q_skills: 'Healthcare AI|Clinical workflows|Triage (CTAS)|NEWS2|Quebec privacy law|Cost analysis'
     },
     fr: {
       about: 'À propos', projects: 'Projets', sub: 'Analytique de la santé · MMA McGill · Montréal', open: 'Disponible pour un stage à l’été 2027',
@@ -89,13 +101,25 @@
       dark: 'Mode sombre', bw: 'Noir et blanc', size: 'Taille du texte', smaller: 'Texte plus petit', bigger: 'Texte plus grand', font: 'Police', lang: 'Langue', easy: 'Lecture facile', easyOff: 'Désactiver la lecture facile', onPage: 'Sur cette page', aboutMe: 'À propos de moi', skillsH: 'Compétences et intérêts', contactH: 'Contact', toolsL: 'Outils', interestsL: 'Intérêts', openLine: 'Je suis disponible pour un stage à l’été 2027.', otherLang: 'English', newTab: 's’ouvre dans un nouvel onglet', skip: 'Passer au contenu principal', placeL: 'Où', viewLink: 'Lire l’étude de cas', repoLink: 'Voir le dépôt',
       themeBtn: 'Passer au mode clair ou sombre', prev: 'Projets précédents', next: 'Projets suivants', close: 'Fermer', slide: 'Aller à la diapositive',
       back: '← Retour aux projets', allProjects: '← Tous les projets', readMore: 'En savoir plus', flipHint: 'Touchez pour retourner', shuffle: 'Mélanger', deckHint: 'Cliquez sur une carte pour la sortir, puis cliquez de nouveau pour la retourner.', more: 'Autres projets', skills: 'Compétences utilisées', role: 'Rôle', event: 'Événement', timeline: 'Période', statusK: 'Statut',
-      q_tag: 'Pour que chaque patient en attente reste suivi.', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
+      s_tag: 'Utiliser les données pour repérer les symptômes dépressifs avant que l’étincelle ne s’éteigne.', s_b1: '97 % des étudiants à risque repérés', s_b2: 'INSY 674 · Groupe 1', s_event: 'INSY 674, McGill', s_repo: 'Voir le dépôt',
+      s_s1: 'Le problème', s_t1: '37 % des étudiants universitaires américains déclarent des symptômes dépressifs modérés ou graves (Healthy Minds Study, 2024–2025), mais le soutien ne commence souvent qu’une fois que l’étudiant le demande, alors qu’il est déjà en difficulté.',
+      s_s2: 'Notre solution', s_t2: 'Un outil de dépistage de première semaine fondé sur cinq sondages standardisés sur la dépression, la solitude, l’épanouissement, le stress et le névrosisme. Un modèle repère qui risque d’être en difficulté en fin de session, et un second prédit son score de fin de session pour que les conseillers sachent qui contacter en premier.',
+      s_s3: 'Mon rôle', s_t3: 'En tant qu’ingénieure de données, j’ai construit le pipeline qui regroupe les cinq sondages en une ligne par étudiant, comblé les valeurs manquantes à l’intérieur de la validation croisée pour éviter toute fuite vers le jeu de test, et préparé la séparation entraînement et test.',
+      s_s4: 'Résultats', s_t4: 'La régression logistique a repéré 97 % des étudiants à risque, contre 67 % pour la règle actuelle PHQ-9 ≥ 10. La régression ridge a prédit les scores de fin de session avec 49 % moins d’erreur qu’une simple moyenne. Avec 38 étudiants, il s’agit d’une étude pilote, pas encore d’un outil de dépistage validé.',
+      s_skills: 'Python|scikit-learn|Pipelines de données|Validation croisée|Régression logistique|Régression ridge|Analyse exploratoire', s_caption: 'Le score de dépression de la première semaine prédit fortement celui de fin de session, mais la règle actuelle a manqué deux étudiants à risque', s_alt: 'Nuage de points des scores de dépression de la première semaine et de fin de session pour 38 étudiants, les étudiants à risque en jaune',
+      n_tag: 'Repère les messages blessants avant qu’ils ne se propagent, pour que les modérateurs agissent en premier.', n_b1: '94,5 % des cas repérés', n_b2: 'INSY 669 · Groupe 18', n_event: 'INSY 669 Analyse de texte, McGill',
+      n_s1: 'Le problème', n_t1: 'Environ 1 jeune Canadien de 12 à 17 ans sur 4 a été victime de cyberintimidation au cours de la dernière année (Statistique Canada, données de 2019). Les plateformes comptent sur les signalements des utilisateurs et sur des modérateurs qui lisent les messages un par un.',
+      n_s2: 'Notre solution', n_t2: 'Deux modèles entraînés sur 44 378 tweets nettoyés. Le premier détermine si un message relève de l’intimidation et lui attribue un niveau de risque faible, moyen ou élevé, pour que les modérateurs voient d’abord les pires cas. Le second indique qui est ciblé, par exemple selon l’âge, le genre, l’origine ethnique ou la religion.',
+      n_s3: 'Mon rôle', n_t3: 'En tant qu’analyste de données, j’ai construit le modèle qui identifie le groupe ciblé, comparé différentes représentations du texte et dirigé l’analyse des erreurs. La lecture du contexte avec DistilBERT a corrigé 55 % des erreurs de la forêt aléatoire.',
+      n_s4: 'Résultats', n_t4: 'Le modèle repère 94,5 % des cas, contre 26 % pour les filtres de mots-clés, et 95 % de la file à risque élevé était réellement de l’intimidation. Un réentraînement sur 3 750 messages d’une nouvelle plateforme a réduit d’environ un tiers le travail de révision.',
+      n_skills: 'Python|TALN|TF-IDF|Forêt aléatoire|DistilBERT|Modélisation de sujets LDA|Analyse des erreurs', n_caption: 'Démo de NoBully, une discussion de jeu simulée modérée en direct par NoBully', n_alt: 'Capture d’écran de la démo NoBully avec la discussion des joueurs à gauche et la file de révision des modérateurs à droite',
+      q_tag: 'Pour que chaque patient des urgences reste suivi.', q_caption: 'Le poste QLoop, les signes vitaux en environ une minute et une question sur comment le patient se sent', q_alt: 'Illustration d’une patiente sur le banc de la salle d’attente qui utilise le poste QLoop, avec la fréquence cardiaque, l’oxygène et la pression envoyés à l’infirmière', q_award: 'Prix de l’innovation de 200 $', q_adv: 'Passé à l’étape suivante', q_event: 'Scope-AI-Thon, détérioration aiguë',
       q_status: 'Prototype en développement', q_cta: 'Voir tous les projets',
-      q_s1: 'Le problème', q_t1: 'Après le triage, les patients des urgences peuvent attendre longtemps entre deux réévaluations, si bien qu’un patient dont l’état s’aggrave peut passer inaperçu.',
-      q_s2: 'Notre solution', q_t2: 'Un poste libre-service de signes vitaux près des bancs de la salle d’attente. Les patients prennent leurs signes vitaux pendant l’attente, et l’IA signale les changements inquiétants à l’infirmière au triage.',
+      q_s1: 'Le problème', q_t1: 'Le séjour médian aux urgences au Québec est de 5 h 12, et 1 patient de gravité moyenne à élevée sur 3 voit un signe vital se détériorer en moins de 4 heures. Les lignes directrices prévoient de réévaluer un patient ÉTG 4 toutes les 60 minutes, mais dans une salle d’attente bondée, les patients discrets passent inaperçus.',
+      q_s2: 'Notre solution', q_t2: 'Un poste libre-service près du banc de la salle d’attente prend les signes vitaux en environ une minute, et une discussion dans la langue du patient lui demande comment il se sent. Quatre couches d’IA (règles NEWS2 adaptées, risque et délai, analyse de texte et résumé de visite) signalent à l’infirmière les patients qui se détériorent et fixent la prochaine réévaluation.',
       q_s3: 'Mon rôle', q_t3: 'Je me suis appuyée sur mon expérience au service des urgences du CHEO pour définir le flux clinique, les patients ciblés (ÉTG 3 à 5) et la protection de la vie privée selon la loi québécoise.',
       q_s4: 'Résultat', q_t4: 'Nous avons remporté le prix de l’innovation de 200 $ et sommes passés à l’étape suivante, où nous codons maintenant le prototype.',
-      q_skills: 'IA en santé|Flux de travail cliniques|Triage (ÉTG)|Loi québécoise sur la vie privée|Analyse des coûts'
+      q_skills: 'IA en santé|Flux de travail cliniques|Triage (ÉTG)|NEWS2|Loi québécoise sur la vie privée|Analyse des coûts'
     }
   };
 
@@ -160,6 +184,24 @@
     });
   }
 
+  // Navy highlight that slides between the About Me and Projects tabs
+  function glideTabs() {
+    document.querySelectorAll('.tabs').forEach(function (t) {
+      var g = t.querySelector('.tab-glide'); if (!g) { g = document.createElement('span'); g.className = 'tab-glide'; g.setAttribute('aria-hidden', 'true'); t.insertBefore(g, t.firstChild); }
+      var on = t.querySelector('.tab[aria-selected="true"]'); if (!on || !on.offsetWidth) return;
+      g.style.left = on.offsetLeft + 'px'; g.style.width = on.offsetWidth + 'px';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    // On case study pages the tabs are links: slide first, then go
+    var a = e.target.closest('a.tab'); if (!a || a.getAttribute('aria-selected') === 'true' || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    a.parentNode.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === a)); });
+    glideTabs(); setTimeout(function () { location.href = a.href; }, 280);
+  });
+  window.addEventListener('resize', glideTabs);
+  window.addEventListener('load', glideTabs);
+
   // Tabs on the home page
   function showTab(name, push) {
     var about = document.getElementById('view-about'), proj = document.getElementById('view-projects');
@@ -169,6 +211,7 @@
     var foot = document.getElementById('foot'); if (foot) foot.hidden = name !== 'about';
     if (push) history.replaceState(null, '', name === 'projects' ? '#projects' : '#about');
     if (typeof fitScreen === 'function') fitScreen();
+    glideTabs();
   }
 
   // Carousel that steps one tile at a time
@@ -390,17 +433,20 @@
     if (q && byKey(q)) { if (isPhone()) setTimeout(function () { openSheet(q); }, 50); else { pick(q, false); setTimeout(function () { openZoom(q); }, 120); } }
   }
 
-  // QLoop page content
+  // Case study pages (QLoop, NoBully)
   function renderCase() {
     var more = document.getElementById('more'); if (!more) return;
-    var keys = FEATURED.filter(function (k) { return k !== 'qloop'; });
+    var key = document.body.dataset.case || 'qloop', pre = { qloop: 'q_', nobully: 'n_', spark: 's_' }[key];
+    var keys = FEATURED.filter(function (k) { return k !== key; });
     more.querySelector('.strip').innerHTML = keys.map(function (k) { return featTile(byKey(k), 'a'); }).join('');
     carousel(more, keys, { per: 3 });
-    document.getElementById('skills').innerHTML = L().q_skills.split('|').map(function (x) { return '<span class="s">' + esc(x) + '</span>'; }).join('');
-    var q = T(byKey('qloop'));
-    document.getElementById('qRole').textContent = q.role; document.getElementById('qWhen').textContent = q.when;
-    document.getElementById('qRole2').textContent = q.role; document.getElementById('qWhen2').textContent = q.when;
-      }
+    document.getElementById('skills').innerHTML = L()[pre + 'skills'].split('|').map(function (x) { return '<span class="s">' + esc(x) + '</span>'; }).join('');
+    var q = T(byKey(key));
+    ['qRole', 'qRole2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = q.role; });
+    ['qWhen', 'qWhen2'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = q.when; });
+    var t = document.getElementById('caseTitle'); if (t) t.textContent = q.name;
+    var img = document.getElementById('demoImg'); if (img) img.alt = L()[pre + 'alt'];
+  }
 
   // Easy read: one plain page with everything on it, built so screen readers can move by heading, list and landmark
   var easyWas = false;
@@ -450,7 +496,7 @@
   window.addEventListener('resize', fitScreen);
   window.addEventListener('load', fitScreen);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
-  function renderAll() { renderHome(); renderCase(); renderEasy(); fitScreen(); }
+  function renderAll() { renderHome(); renderCase(); renderEasy(); fitScreen(); glideTabs(); }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-icon]').forEach(function (el) { el.innerHTML = svg(el.dataset.icon); });

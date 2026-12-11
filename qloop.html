@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js"></script>
 </head>
-<body>
+<body data-case="qloop">
 <div class="wrap">
 <header class="top">
   <p class="brand"><a href="index.html#about">CATHY VU<span>.</span></a></p>
@@ -48,17 +48,12 @@
 <section class="hero tile" style="animation-delay:0s">
 <div class="hero-l"><span class="ibox" data-icon="heart"></span><div>
 <div class="hero-badges"><span class="badge" data-i18n="q_award"></span><span class="ok" data-i18n="q_adv"></span></div>
-<h1>QLoop · ED Vitals Station</h1><p class="tag" data-i18n="q_tag"></p>
+<h1 id="caseTitle">QLoop · ED Vitals Station</h1><p class="tag" data-i18n="q_tag"></p>
 <p class="rl"><b id="qRole"></b> · <span data-i18n="q_event"></span> · <span id="qWhen"></span></p></div></div>
 <div class="hero-btns"><a class="btn dark" href="index.html#projects" data-i18n="q_cta">See all projects</a></div>
 </section>
 <div class="case">
-<div class="tile" style="animation-delay:.06s"><dl class="facts">
-<div><dt data-i18n="role"></dt><dd id="qRole2"></dd></div>
-<div><dt data-i18n="event"></dt><dd data-i18n="q_event"></dd></div>
-<div><dt data-i18n="timeline"></dt><dd id="qWhen2"></dd></div>
-<div><dt data-i18n="statusK"></dt><dd data-i18n="q_status"></dd></div>
-</dl></div>
+<figure class="tile demo" style="animation-delay:.06s"><img id="demoImg" src="qloop-station.jpg" alt="Illustration of the QLoop station" width="1000" height="667"><figcaption data-i18n="q_caption"></figcaption></figure>
 <div class="secs"><div class="tile sec"><h2><span><i data-icon=warn></i></span><span data-i18n="q_s1" style="background:none;width:auto;height:auto;color:inherit"></span></h2><p data-i18n="q_t1"></p></div><div class="tile sec"><h2><span><i data-icon=spark></i></span><span data-i18n="q_s2" style="background:none;width:auto;height:auto;color:inherit"></span></h2><p data-i18n="q_t2"></p></div><div class="tile sec"><h2><span><i data-icon=user></i></span><span data-i18n="q_s3" style="background:none;width:auto;height:auto;color:inherit"></span></h2><p data-i18n="q_t3"></p></div><div class="tile sec"><h2><span><i data-icon=star></i></span><span data-i18n="q_s4" style="background:none;width:auto;height:auto;color:inherit"></span></h2><p data-i18n="q_t4"></p></div></div>
 </div>
 <div class="skills"><span class="label" data-i18n="skills"></span><span id="skills" style="display:contents"></span></div>
