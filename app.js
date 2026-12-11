@@ -212,6 +212,8 @@
     if (push) history.replaceState(null, '', name === 'projects' ? '#projects' : '#about');
     if (typeof fitScreen === 'function') fitScreen();
     glideTabs();
+    // The carousel measures its width, so lay it out again once the tab is visible
+    if (name === 'projects' && typeof layoutDeck === 'function') layoutDeck();
   }
 
   // Carousel that steps one tile at a time
@@ -318,7 +320,8 @@
   }
   function layoutDeck() {
     var hand = document.getElementById('hand'); if (!hand) return;
-    var n = D.order.length, si = D.order.indexOf(D.sel), wide = Math.min(330, hand.parentNode.clientWidth / 3.4);
+    var n = D.order.length, si = D.order.indexOf(D.sel), box = hand.parentNode.clientWidth; if (!box) return;
+    var wide = Math.min(330, box / 3.4);
     D.order.forEach(function (k, i) {
       var el = hand.querySelector('[data-card="' + k + '"]'), on = k === D.sel, m = i - si;
       if (m > n / 2) m -= n; if (m < -n / 2) m += n;
